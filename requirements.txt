@@ -1,11 +1,18 @@
 python-dotenv>=1.0.0
 pydantic>=2.7.0
 requests==2.32.2
-pandas>=2.2.0
-numpy>=1.26.0
-pyarrow>=15.0.0
+pandas==2.2.2
+numpy==1.26.4
+pyarrow==16.1.0
 lumibot>=2.6.0
 rich>=13.7.0
 streamlit>=1.36.0
 yfinance>=0.2.40
+openai==1.35.13
+PyPDF2>=3.0.0
+youtube-transcript-api>=0.6.0
+google-generativeai>=0.8.0
+pandas-ta>=0.3.14b
+plotly>=5.17.0
+psycopg2-binary==2.9.9
 
