@@ -21,6 +21,7 @@ class ZrceGemini(Strategy):
     """
     
     parameters = {
+        "version": "0.1.0",
         "symbol": "SPY",
         "activation_time_cst": time(9, 30),
         "max_zone_height": 0.10, # 10 cents
