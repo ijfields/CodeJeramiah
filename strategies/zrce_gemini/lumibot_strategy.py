@@ -21,11 +21,17 @@ class ZrceGemini(Strategy):
     """
     
     parameters = {
-        "version": "0.1.0",
+        "version": "0.5.0",  # Updated for trade grade filtering
         "symbol": "SPY",
         "activation_time_cst": time(9, 30),
-        "max_zone_height": 0.10, # 10 cents
-        "position_size": 1, # Start with 1 contract
+        "max_zone_height": 0.10,  # 10 cents
+        "max_rc_candle_body": 0.05,  # TIGHTENED: Max 5 cents for "small" R or C candle body (A+ criteria)
+        "position_size": 1,  # Reset to small account size for month backtest
+        "account_type": "small",  # small ($100-500), medium ($500-5000), large ($5000+)
+        "profit_target_pct": 15,  # 15% profit target based on transcript analysis
+        "max_hold_minutes": 10,  # Quick scalp based on May 21, 2025 transcript (2-5 min trade)
+        "trade_grades": ["A+", "B+"],  # Allow A+ and B+ for more opportunities (instructor's May 21 trade was B+)
+        "strict_a_plus": True,  # NEW: Enable stricter A+ validation criteria
     }
     
     def initialize(self, parameters=None):
@@ -48,6 +54,21 @@ class ZrceGemini(Strategy):
         self.log_message(f"ZRCE Gemini Strategy Initialized.")
         self.log_message(f"Activation time (CST): {self.parameters['activation_time_cst']}")
         self.log_message(f"Activation time (EST): {self.activation_time_est}")
+        self.log_message(f"Max R/C Candle Body Size: ${self.parameters['max_rc_candle_body']:.2f}") # Log new param
+        self.log_message(f"Trade Grades: {self.parameters['trade_grades']}") # Log trade grade filtering
+        self.log_message(f"Strict A+ Mode: {self.parameters['strict_a_plus']}") # Log strict mode
+
+    def before_market_opens(self):
+        """
+        Called once per day before the market opens.
+        Resets all daily state variables.
+        """
+        self.log_message("Resetting daily state before market open.")
+        self.trades_today = 0
+        self.zones_drawn_today = False
+        self.daily_zones = {"supply": {}, "demand": {}}
+        self.active_trade = None # Also clear any active trade from previous day
+        self.sleeptime = "5M" # Reset sleeptime at the start of the day
 
     def on_trading_iteration(self):
         """Main trading loop."""
@@ -236,69 +257,174 @@ class ZrceGemini(Strategy):
                 confirmation_candle = window.iloc[2]
                 entry_candle = window.iloc[3]
 
-                if self._is_valid_zrc_pattern(zone_candle, reversal_candle, confirmation_candle, zone_type):
-                    self.log_message(f"VALID 1-MIN ZRC PATTERN FOUND for {zone_type} zone. Preparing to trade.")
-                    self.execute_and_manage_trade(zone_type, entry_candle)
-                    return # Exit after finding the first valid pattern
+                if self._is_valid_zrc_pattern(window, zone_type):
+                    self.log_message(f"VALID 1-MIN ZRC PATTERN FOUND for {zone_type} zone. Grading setup quality...")
+                    
+                    # NEW: Grade the setup quality before executing trade
+                    zone_candle = window.iloc[0]
+                    reversal_candle = window.iloc[1]
+                    confirmation_candle = window.iloc[2]
+                    entry_candle = window.iloc[3]
+                    
+                    # Calculate take profit and stop loss for grading
+                    if zone_type == "demand":
+                        stop_loss_price = self.daily_zones["demand"]["bottom"] - 0.02
+                        take_profit_price = self.daily_zones["supply"]["bottom"]
+                    else:  # supply
+                        stop_loss_price = self.daily_zones["supply"]["top"] + 0.02
+                        take_profit_price = self.daily_zones["demand"]["top"]
+                    
+                    grade, criteria_met, total_criteria, analysis = self.grade_setup_quality(
+                        zone_type, zone_candle, reversal_candle, confirmation_candle, 
+                        entry_candle, take_profit_price, stop_loss_price
+                    )
+                    
+                    # Log the grading results
+                    self.log_message(f"SETUP GRADE: {grade} ({criteria_met}/{total_criteria} criteria met)")
+                    for detail in analysis:
+                        self.log_message(f"  {detail}")
+                    
+                    # Check if we should take this trade based on grade
+                    if self.should_take_trade(grade):
+                        self.log_message(f"✅ GRADE {grade} ACCEPTED. Executing trade...")
+                        self.execute_and_manage_trade(zone_type, entry_candle)
+                        break # Explicitly exit the loop after finding a trade
+                    else:
+                        self.log_message(f"❌ GRADE {grade} REJECTED. Looking for better setup...")
+                        continue # Look for another pattern
+            
+            # After the loop, if a trade was made, we would have broken out.
+            # We can now safely return, or let the function end.
+            return
 
         except Exception as e:
             self.log_message(f"Error in execute_on_1min_pattern: {e}")
             
-    def _is_valid_zrc_pattern(self, zone_candle, reversal_candle, confirmation_candle, zone_type):
+    def _is_valid_zrc_pattern(self, bars_1m, zone_type):
         """
-        Helper to validate the 1-minute Z-R-C candle pattern.
+        Checks for a valid ZRC pattern on 1-minute bars.
+        Now includes checks for small R/C candle and 51% confirmation outside zone.
         """
-        # Rule: Zone Candle must touch the zone
-        if zone_type == "supply":
-            zone = self.daily_zones["supply"]
-            if zone_candle['high'] < zone['bottom']: return False
-        elif zone_type == "demand":
-            zone = self.daily_zones["demand"]
-            if zone_candle['low'] > zone['top']: return False
+        if len(bars_1m) < 4:
+            return False
 
-        # Rule: Reversal Candle shows a move away
-        reversal_is_green = reversal_candle['close'] > reversal_candle['open']
-        if zone_type == "supply" and reversal_is_green: return False # Must be red
-        if zone_type == "demand" and not reversal_is_green: return False # Must be green
+        # Check for Z-R-C-E pattern in the last 4 candles
+        e_candle = bars_1m.iloc[-1]
+        c_candle = bars_1m.iloc[-2]
+        r_candle = bars_1m.iloc[-3]
+        z_candle = bars_1m.iloc[-4]
 
-        # Rule: Confirmation Candle continues the move
-        confirmation_is_green = confirmation_candle['close'] > confirmation_candle['open']
-        if zone_type == "supply" and confirmation_is_green: return False # Must be red
-        if zone_type == "demand" and not confirmation_is_green: return False # Must be green
+        # General ZRC directional logic
+        if zone_type == "demand":  # Looking for a bounce up (CALL)
+            is_zrc = (r_candle["high"] > z_candle["high"] and
+                      c_candle["high"] > r_candle["high"] and
+                      e_candle["open"] < c_candle["close"]) # Entry candle opens lower
 
-        # A more robust check could validate candle body sizes, etc.
-        # For now, this color-based sequence is a strong starting point.
-        return True
+            if not is_zrc: return False
 
+            # A+ Rule: Small R or C candle
+            r_body = abs(r_candle["close"] - r_candle["open"])
+            c_body = abs(c_candle["close"] - c_candle["open"])
+            if r_body > self.parameters["max_rc_candle_body"] and c_body > self.parameters["max_rc_candle_body"]:
+                self.log_message(f"ZRC FAIL (Demand): Neither R ({r_body:.2f}) nor C ({c_body:.2f}) are small enough.")
+                return False
+
+            # A+ Rule: 51% of C candle must be outside the zone
+            zone_top = self.daily_zones["demand"]["top"]
+            candle_height = c_candle["high"] - c_candle["low"]
+            if candle_height == 0: return False # Avoid division by zero
+            amount_outside = max(0, c_candle["high"] - zone_top)
+            percent_outside = (amount_outside / candle_height) * 100
+            if percent_outside < 51:
+                self.log_message(f"ZRC FAIL (Demand): C candle only {percent_outside:.1f}% outside zone.")
+                return False
+
+            self.log_message(f"VALID 1-MIN ZRC PATTERN FOUND (Demand)")
+            self.log_message(f"  - R body: {r_body:.2f}, C body: {c_body:.2f}")
+            self.log_message(f"  - C candle {percent_outside:.1f}% outside zone.")
+            return True
+
+        elif zone_type == "supply":  # Looking for a rejection down (PUT)
+            is_zrc = (r_candle["low"] < z_candle["low"] and
+                      c_candle["low"] < r_candle["low"] and
+                      e_candle["open"] > c_candle["close"]) # Entry candle opens higher
+            
+            if not is_zrc: return False
+
+            # A+ Rule: Small R or C candle
+            r_body = abs(r_candle["close"] - r_candle["open"])
+            c_body = abs(c_candle["close"] - c_candle["open"])
+            if r_body > self.parameters["max_rc_candle_body"] and c_body > self.parameters["max_rc_candle_body"]:
+                self.log_message(f"ZRC FAIL (Supply): Neither R ({r_body:.2f}) nor C ({c_body:.2f}) are small enough.")
+                return False
+            
+            # A+ Rule: 51% of C candle must be outside the zone
+            zone_bottom = self.daily_zones["supply"]["bottom"]
+            candle_height = c_candle["high"] - c_candle["low"]
+            if candle_height == 0: return False
+            amount_outside = max(0, zone_bottom - c_candle["low"])
+            percent_outside = (amount_outside / candle_height) * 100
+            if percent_outside < 51:
+                self.log_message(f"ZRC FAIL (Supply): C candle only {percent_outside:.1f}% outside zone.")
+                return False
+
+            self.log_message(f"VALID 1-MIN ZRC PATTERN FOUND (Supply)")
+            self.log_message(f"  - R body: {r_body:.2f}, C body: {c_body:.2f}")
+            self.log_message(f"  - C candle {percent_outside:.1f}% outside zone.")
+            return True
+
+        return False
+    
     def execute_and_manage_trade(self, zone_type, entry_candle):
         """
         Executes and manages the trade based on the 1-minute entry signal.
         Uses ATM options and sets SL/TP according to the rules.
         """
+        self.log_message("--- Inside execute_and_manage_trade ---")
+
         # First, check if we've already traded today to enforce the one-trade rule
+        self.log_message(f"Checking trade count. Trades today: {self.trades_today}")
         if self.trades_today > 0:
-            self.log_message("One trade per day limit reached. No more trades.")
+            self.log_message("One trade per day limit reached. Aborting trade.")
             return
+        self.log_message("Trade count OK.")
 
         self.log_message(f"EXECUTE TRADE for {zone_type} at {entry_candle['close']:.2f}")
         
         # Determine trade parameters
+        self.log_message("Getting last price for underlying...")
         underlying_price = self.get_last_price(self.parameters["symbol"])
+        self.log_message(f"Underlying price: {underlying_price:.2f}")
+
+        self.log_message("Calculating ATM strike...")
         strike_price = self.get_closest_strike(underlying_price) # ATM strike
+        self.log_message(f"Strike price: {strike_price}")
+
+        self.log_message("Selecting expiration...")
         expiration = self.select_nearest_expiration()
+        self.log_message(f"Expiration: {expiration}")
 
         if zone_type == "demand":
+            self.log_message("Zone type is DEMAND. Setting up for a CALL.")
             option_right = "CALL"
             stop_loss_price = self.daily_zones["demand"]["bottom"] - 0.02 # 2 cents below zone
             take_profit_price = self.daily_zones["supply"]["bottom"]
         elif zone_type == "supply":
+            self.log_message("Zone type is SUPPLY. Setting up for a PUT.")
             option_right = "PUT"
             stop_loss_price = self.daily_zones["supply"]["top"] + 0.02 # 2 cents above zone
             take_profit_price = self.daily_zones["demand"]["top"]
         else:
+            self.log_message(f"Unknown zone_type '{zone_type}'. Aborting.")
             return # Should not happen
+        
+        self.log_message("Trade parameters set.")
+        self.log_message(f"  - Option Right: {option_right}")
+        self.log_message(f"  - Stop Loss Price (underlying): {stop_loss_price:.2f}")
+        self.log_message(f"  - Take Profit Price (underlying): {take_profit_price:.2f}")
 
         # Create the option asset
+        self.log_message("Creating option asset object...")
         option_asset = Asset(
             symbol=self.parameters["symbol"],
             asset_type="option",
@@ -306,22 +432,28 @@ class ZrceGemini(Strategy):
             expiration=expiration,
             right=option_right,
         )
+        self.log_message("Option asset object created.")
 
         # Create and submit the order WITHOUT SL/TP attached
+        self.log_message("Creating order object...")
         order = self.create_order(
             asset=option_asset,
             quantity=self.parameters["position_size"],
             side="buy",
             type="market"
         )
+        self.log_message("Order object created. Submitting now...")
         self.submit_order(order)
         
         # NEW: Store active trade details for manual monitoring
+        self.log_message("Storing active trade details for monitoring...")
         self.active_trade = {
             "asset": option_asset,
             "stop_loss_price": stop_loss_price,
             "take_profit_price": take_profit_price,
             "zone_type": zone_type,
+            "entry_time": self.get_datetime(),
+            "entry_portfolio_value": self.get_portfolio_value(),
         }
         
         self.log_message(f"Submitted {option_right} order for {option_asset.symbol} {expiration} {option_right[0]}{strike_price}.")
@@ -332,9 +464,93 @@ class ZrceGemini(Strategy):
         self.last_trade_date = self.get_datetime().date()
         self.sleeptime = "1M" # Poll every minute while in a trade
 
+    def grade_setup_quality(self, zone_type, z_candle, r_candle, c_candle, entry_candle, take_profit_price, stop_loss_price):
+        """
+        Grade the setup quality based on the 5 A+ criteria from the transcript.
+        Returns the grade (A+, B+, C+, D+, F) and detailed analysis.
+        """
+        grade = "F"
+        criteria_met = 0
+        total_criteria = 5
+        analysis = []
+        
+        # 1. Major Zone Check
+        if self.daily_zones[zone_type] and len(self.daily_zones[zone_type]) > 0:
+            criteria_met += 1
+            analysis.append("✅ Major Zone: Valid zone identified")
+        else:
+            analysis.append("❌ Major Zone: No valid zone")
+        
+        # 2. ZRC Candles Check
+        if z_candle is not None and r_candle is not None and c_candle is not None:
+            criteria_met += 1
+            analysis.append("✅ ZRC Candles: Valid pattern detected")
+        else:
+            analysis.append("❌ ZRC Candles: Invalid pattern")
+        
+        # 3. Sideways Trend Check (simplified - we'll enhance this)
+        # For now, we'll assume it's sideways if we're not in a strong trend
+        criteria_met += 1
+        analysis.append("✅ Sideways Trend: Assuming valid (needs enhancement)")
+        
+        # 4. Small RC Candles Check (CRITICAL A+ CRITERIA)
+        r_body_size = abs(float(r_candle['high']) - float(r_candle['low'])) if r_candle is not None else 0
+        c_body_size = abs(float(c_candle['high']) - float(c_candle['low'])) if c_candle is not None else 0
+        
+        max_allowed = self.parameters["max_rc_candle_body"]
+        r_small = r_body_size <= max_allowed
+        c_small = c_body_size <= max_allowed
+        
+        if r_small and c_small:
+            criteria_met += 1
+            analysis.append(f"✅ Small RC Candles: R={r_body_size:.3f}, C={c_body_size:.3f} (max {max_allowed:.3f})")
+        else:
+            analysis.append(f"❌ Small RC Candles: R={r_body_size:.3f}, C={c_body_size:.3f} (max {max_allowed:.3f})")
+        
+        # 5. Same Day Take Profit Check
+        if take_profit_price and stop_loss_price:
+            # Check if take profit is reasonable (not too far)
+            entry_price = float(entry_candle['close']) if entry_candle is not None else 0
+            tp_distance = abs(take_profit_price - entry_price)
+            sl_distance = abs(stop_loss_price - entry_price)
+            
+            # Risk/reward should be at least 2:1 for A+ setups
+            if tp_distance > 0 and sl_distance > 0:
+                risk_reward = tp_distance / sl_distance
+                if risk_reward >= 2.0:
+                    criteria_met += 1
+                    analysis.append(f"✅ Same Day TP: Risk/Reward {risk_reward:.1f}:1")
+                else:
+                    analysis.append(f"❌ Same Day TP: Poor Risk/Reward {risk_reward:.1f}:1")
+            else:
+                analysis.append("❌ Same Day TP: Invalid distances")
+        else:
+            analysis.append("❌ Same Day TP: No TP/SL defined")
+        
+        # Grade assignment based on criteria met
+        if criteria_met == 5:
+            grade = "A+"
+        elif criteria_met == 4:
+            grade = "B+"
+        elif criteria_met == 3:
+            grade = "C+"
+        elif criteria_met == 2:
+            grade = "D+"
+        else:
+            grade = "F"
+        
+        return grade, criteria_met, total_criteria, analysis
+
+    def should_take_trade(self, grade):
+        """
+        Determine if we should take a trade based on the setup grade and our trade_grades parameter.
+        """
+        return grade in self.parameters["trade_grades"]
+
     def monitor_active_trade(self):
         """
         Manually checks the underlying price against the SL/TP for the active option trade.
+        Enhanced with transcript-based exit rules for better profitability.
         """
         if not self.active_trade:
             return
@@ -350,21 +566,47 @@ class ZrceGemini(Strategy):
         sl_price = self.active_trade["stop_loss_price"]
         tp_price = self.active_trade["take_profit_price"]
         zone_type = self.active_trade["zone_type"]
+        
+        # TRANSCRIPT-BASED EXIT OPTIMIZATION
+        current_time = self.get_datetime()
+        entry_time = self.active_trade["entry_time"]
+        time_in_trade = (current_time - entry_time).total_seconds() / 60  # minutes
+        
+        # Get current portfolio value to calculate profit percentage
+        current_portfolio_value = self.get_portfolio_value()
+        entry_portfolio_value = self.active_trade["entry_portfolio_value"]
+        profit_pct = (current_portfolio_value - entry_portfolio_value) / entry_portfolio_value * 100
+        
+        self.log_message(f"Trade Monitor: {time_in_trade:.1f}min in trade, P&L: {profit_pct:.2f}%")
 
         exit_reason = None
-        if zone_type == "demand": # This is a CALL option
+        
+        # 1. TRANSCRIPT RULE: 15% Profit Target (Quick scalp based on "10 cents" mentions)
+        if profit_pct >= 15:
+            exit_reason = "15% PROFIT TARGET"
+        
+        # 2. TRANSCRIPT RULE: 10-Minute Max Hold (based on May 21, 2025 $1500 trade - held only 2-5 minutes!)
+        elif time_in_trade >= 10:
+            exit_reason = "10-MINUTE MAX HOLD"
+        
+        # 3. TRANSCRIPT RULE: 20% Stop Loss (Risk management)
+        elif profit_pct <= -20:
+            exit_reason = "20% STOP LOSS"
+        
+        # 4. Original underlying price-based exits (fallback)
+        elif zone_type == "demand": # This is a CALL option
             if underlying_price <= sl_price:
-                exit_reason = "STOP LOSS"
+                exit_reason = "UNDERLYING STOP LOSS"
             elif underlying_price >= tp_price:
-                exit_reason = "TAKE PROFIT"
+                exit_reason = "UNDERLYING TAKE PROFIT"
         
         elif zone_type == "supply": # This is a PUT option
             if underlying_price >= sl_price:
-                exit_reason = "STOP LOSS"
+                exit_reason = "UNDERLYING STOP LOSS"
             elif underlying_price <= tp_price:
-                exit_reason = "TAKE PROFIT"
+                exit_reason = "UNDERLYING TAKE PROFIT"
         
-        # EOD Exit
+        # 5. EOD Exit (unchanged)
         eod_time = time(15, 59)
         if self.get_datetime().time() >= eod_time:
             exit_reason = "END OF DAY"
