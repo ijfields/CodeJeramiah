@@ -375,6 +375,85 @@ class ZrceGemini(Strategy):
 
         return False
     
+    def calculate_zone_based_take_profits(self, zone_type, entry_price):
+        """
+        Calculate zone-based take profits according to ZRCE methodology.
+        TP1: Closest zone where 2 candles meet (10-15 cents)
+        TP2: Second closest zone
+        
+        Returns: (tp1_price, tp2_price)
+        """
+        try:
+            # Get 5-minute bars to identify zones where candles meet
+            spy_asset = Asset(symbol=self.parameters['symbol'], asset_type="stock")
+            bars = self.get_historical_prices(spy_asset, 50, "5minute")  # Get more bars for zone analysis
+            df = bars.df if hasattr(bars, 'df') else bars
+            
+            if df is None or len(df) < 10:
+                self.log_message("Not enough 5-minute data for zone-based take profits")
+                return entry_price + (0.15 if zone_type == "demand" else -0.15), None
+            
+            # Find zones where 2 candles meet (high/low convergence points)
+            zones = []
+            
+            for i in range(1, len(df) - 1):
+                current = df.iloc[i]
+                prev = df.iloc[i-1]
+                next_candle = df.iloc[i+1]
+                
+                # Look for convergence points (candles meeting)
+                if zone_type == "demand":  # Looking for resistance zones (highs meeting)
+                    if abs(current['high'] - prev['high']) < 0.05:  # Candles meet within 5 cents
+                        zones.append(current['high'])
+                    elif abs(current['high'] - next_candle['high']) < 0.05:
+                        zones.append(current['high'])
+                else:  # supply - Looking for support zones (lows meeting)
+                    if abs(current['low'] - prev['low']) < 0.05:  # Candles meet within 5 cents
+                        zones.append(current['low'])
+                    elif abs(current['low'] - next_candle['low']) < 0.05:
+                        zones.append(current['low'])
+            
+            # Remove duplicates and sort by distance from entry
+            zones = list(set(zones))
+            zones.sort(key=lambda x: abs(x - entry_price))
+            
+            # Calculate TP1 and TP2
+            if len(zones) >= 1:
+                tp1_price = zones[0]
+                tp2_price = zones[1] if len(zones) >= 2 else None
+                
+                # Validate distances (10-15 cents for TP1, further for TP2)
+                tp1_distance = abs(tp1_price - entry_price)
+                if tp1_distance < 0.10:  # Too close, use default
+                    tp1_price = entry_price + (0.15 if zone_type == "demand" else -0.15)
+                elif tp1_distance > 0.20:  # Too far, use closer default
+                    tp1_price = entry_price + (0.15 if zone_type == "demand" else -0.15)
+                
+                if tp2_price:
+                    tp2_distance = abs(tp2_price - entry_price)
+                    if tp2_distance <= tp1_distance:  # TP2 should be further than TP1
+                        tp2_price = tp1_price + (0.10 if zone_type == "demand" else -0.10)
+                
+                self.log_message(f"Zone-based take profits calculated:")
+                self.log_message(f"  TP1: {tp1_price:.2f} (distance: {abs(tp1_price - entry_price):.2f})")
+                if tp2_price:
+                    self.log_message(f"  TP2: {tp2_price:.2f} (distance: {abs(tp2_price - entry_price):.2f})")
+                
+                return tp1_price, tp2_price
+            else:
+                # Fallback to default distances
+                tp1_price = entry_price + (0.15 if zone_type == "demand" else -0.15)
+                tp2_price = entry_price + (0.25 if zone_type == "demand" else -0.25)
+                self.log_message(f"Using default take profits: TP1={tp1_price:.2f}, TP2={tp2_price:.2f}")
+                return tp1_price, tp2_price
+                
+        except Exception as e:
+            self.log_message(f"Error calculating zone-based take profits: {e}")
+            # Fallback to default distances
+            tp1_price = entry_price + (0.15 if zone_type == "demand" else -0.15)
+            tp2_price = entry_price + (0.25 if zone_type == "demand" else -0.25)
+            return tp1_price, tp2_price
+    
     def execute_and_manage_trade(self, zone_type, entry_candle):
         """
         Executes and manages the trade based on the 1-minute entry signal.
@@ -404,16 +483,28 @@ class ZrceGemini(Strategy):
         expiration = self.select_nearest_expiration()
         self.log_message(f"Expiration: {expiration}")
 
+        # NEW: Zone-based take profits and stop losses according to ZRCE methodology
         if zone_type == "demand":
             self.log_message("Zone type is DEMAND. Setting up for a CALL.")
             option_right = "CALL"
-            stop_loss_price = self.daily_zones["demand"]["bottom"] - 0.02 # 2 cents below zone
-            take_profit_price = self.daily_zones["supply"]["bottom"]
+            
+            # Zone-based stop loss: Bottom of major demand zone (SL1)
+            stop_loss_price = self.daily_zones["demand"]["bottom"]
+            
+            # Zone-based take profits: Closest zones where 2 candles meet
+            tp1_price, tp2_price = self.calculate_zone_based_take_profits(zone_type, entry_candle['close'])
+            take_profit_price = tp1_price  # Use TP1 as primary target
+            
         elif zone_type == "supply":
             self.log_message("Zone type is SUPPLY. Setting up for a PUT.")
             option_right = "PUT"
-            stop_loss_price = self.daily_zones["supply"]["top"] + 0.02 # 2 cents above zone
-            take_profit_price = self.daily_zones["demand"]["top"]
+            
+            # Zone-based stop loss: Top of major supply zone (SL1)
+            stop_loss_price = self.daily_zones["supply"]["top"]
+            
+            # Zone-based take profits: Closest zones where 2 candles meet
+            tp1_price, tp2_price = self.calculate_zone_based_take_profits(zone_type, entry_candle['close'])
+            take_profit_price = tp1_price  # Use TP1 as primary target
         else:
             self.log_message(f"Unknown zone_type '{zone_type}'. Aborting.")
             return # Should not happen
@@ -458,7 +549,12 @@ class ZrceGemini(Strategy):
         
         self.log_message(f"Submitted {option_right} order for {option_asset.symbol} {expiration} {option_right[0]}{strike_price}.")
         self.log_message(f"  Watching SL at underlying price: {stop_loss_price:.2f}")
-        self.log_message(f"  Watching TP at underlying price: {take_profit_price:.2f}")
+        self.log_message(f"  Watching TP1 at underlying price: {take_profit_price:.2f}")
+        if tp2_price:
+            self.log_message(f"  Watching TP2 at underlying price: {tp2_price:.2f}")
+        
+        # Store TP2 for potential extended profit
+        self.active_trade["tp2_price"] = tp2_price
         
         self.trades_today += 1
         self.last_trade_date = self.get_datetime().date()
@@ -567,7 +663,7 @@ class ZrceGemini(Strategy):
         tp_price = self.active_trade["take_profit_price"]
         zone_type = self.active_trade["zone_type"]
         
-        # TRANSCRIPT-BASED EXIT OPTIMIZATION
+        # ZRCE ZONE-BASED EXIT STRATEGY
         current_time = self.get_datetime()
         entry_time = self.active_trade["entry_time"]
         time_in_trade = (current_time - entry_time).total_seconds() / 60  # minutes
@@ -581,30 +677,39 @@ class ZrceGemini(Strategy):
 
         exit_reason = None
         
-        # 1. TRANSCRIPT RULE: 15% Profit Target (Quick scalp based on "10 cents" mentions)
-        if profit_pct >= 15:
-            exit_reason = "15% PROFIT TARGET"
+        # ZRCE EXIT RULES (from zrce_exits.md):
         
-        # 2. TRANSCRIPT RULE: 10-Minute Max Hold (based on May 21, 2025 $1500 trade - held only 2-5 minutes!)
-        elif time_in_trade >= 10:
-            exit_reason = "10-MINUTE MAX HOLD"
+        # 1. ZONE-BASED TAKE PROFIT 1 (TP1): Closest zone where 2 candles meet
+        if zone_type == "demand":  # CALL option
+            if underlying_price >= tp_price:
+                exit_reason = "ZONE-BASED TP1 HIT"
+        elif zone_type == "supply":  # PUT option
+            if underlying_price <= tp_price:
+                exit_reason = "ZONE-BASED TP1 HIT"
         
-        # 3. TRANSCRIPT RULE: 20% Stop Loss (Risk management)
-        elif profit_pct <= -20:
-            exit_reason = "20% STOP LOSS"
+        # 2. ZONE-BASED TAKE PROFIT 2 (TP2): Second closest zone (if available)
+        tp2_price = self.active_trade.get("tp2_price")
+        if tp2_price and not exit_reason:
+            if zone_type == "demand" and underlying_price >= tp2_price:
+                exit_reason = "ZONE-BASED TP2 HIT"
+            elif zone_type == "supply" and underlying_price <= tp2_price:
+                exit_reason = "ZONE-BASED TP2 HIT"
         
-        # 4. Original underlying price-based exits (fallback)
-        elif zone_type == "demand": # This is a CALL option
-            if underlying_price <= sl_price:
-                exit_reason = "UNDERLYING STOP LOSS"
-            elif underlying_price >= tp_price:
-                exit_reason = "UNDERLYING TAKE PROFIT"
+        # 3. ZONE-BASED STOP LOSS: Top/bottom of major zones
+        if not exit_reason:
+            if zone_type == "demand" and underlying_price <= sl_price:  # CALL option
+                exit_reason = "ZONE-BASED STOP LOSS"
+            elif zone_type == "supply" and underlying_price >= sl_price:  # PUT option
+                exit_reason = "ZONE-BASED STOP LOSS"
         
-        elif zone_type == "supply": # This is a PUT option
-            if underlying_price >= sl_price:
-                exit_reason = "UNDERLYING STOP LOSS"
-            elif underlying_price <= tp_price:
-                exit_reason = "UNDERLYING TAKE PROFIT"
+        # 4. FALLBACK: Portfolio-based risk management (if zone exits don't trigger)
+        if not exit_reason:
+            if profit_pct >= 15:  # Quick profit target
+                exit_reason = "15% PROFIT TARGET"
+            elif profit_pct <= -20:  # Risk management
+                exit_reason = "20% STOP LOSS"
+            elif time_in_trade >= 12:  # Maximum trade duration (ZRCE rule: 12 minutes max)
+                exit_reason = "12-MINUTE MAX HOLD"
         
         # 5. EOD Exit (unchanged)
         eod_time = time(15, 59)
