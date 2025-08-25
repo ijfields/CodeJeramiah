@@ -1,0 +1,305 @@
+# Lumibot Trading Strategy Development Rules
+
+## **Strategy Class Structure**
+
+### **Required Methods**
+- **`initialize()`** - Set up strategy parameters and state
+- **`before_market_opens()`** - Reset daily state variables
+- **`on_trading_iteration()`** - Main trading logic loop
+
+### **Parameter Management**
+```python
+parameters = {
+    "version": "1.0.0",
+    "symbol": "SPY",
+    "position_size": 1,
+    # Add other strategy-specific parameters
+}
+
+def initialize(self, parameters=None):
+    super().initialize(parameters)
+    self.sleeptime = "5M"  # Default polling interval
+    # Initialize strategy state variables
+```
+
+## **Data Access Patterns**
+
+### **Historical Data Retrieval**
+- **Use `get_historical_prices()` for historical data**:
+  ```python
+  spy_asset = Asset(self.parameters["symbol"])
+  bars = self.get_historical_prices(spy_asset, 200, "5minute")
+  
+  if bars is None or len(bars) < 50:
+      return  # Handle insufficient data
+      
+  df = bars.df  # Access DataFrame
+  ```
+
+- **Handle data validation**:
+  ```python
+  try:
+      bars = self.get_historical_prices(asset, count, timeframe)
+      if bars is None or len(bars) < minimum_bars:
+          return
+  except Exception as e:
+      self.log_message(f"Error getting historical data: {e}")
+      return
+  ```
+
+### **Current Data Access**
+- **Use `get_last_price()` for current prices**:
+  ```python
+  current_price = self.get_last_price(spy_asset)
+  ```
+
+- **Use `get_datetime()` for current time**:
+  ```python
+  current_time = self.get_datetime()
+  current_time_est = current_time.time()
+  ```
+
+## **Order Management**
+
+### **Buy Orders**
+```python
+# Create asset
+option_asset = Asset(
+    symbol,
+    asset_type="option",
+    right="CALL",  # or "PUT"
+    strike=strike_price,
+    expiration=expiration_date
+)
+
+# Execute buy order
+order = self.buy(option_asset, quantity)
+if order:
+    # Handle successful order
+    self.log_message(f"Buy order executed: {order}")
+```
+
+### **Sell Orders**
+```python
+# Execute sell order
+order = self.sell(asset, quantity)
+if order:
+    self.log_message(f"Sell order executed: {order}")
+```
+
+### **Order Status Checking**
+```python
+# Check if order is filled
+if order.status == "filled":
+    # Order was executed
+    pass
+elif order.status == "open":
+    # Order is still pending
+    pass
+```
+
+## **Portfolio Management**
+
+### **Position Tracking**
+```python
+# Get current positions
+positions = self.get_positions()
+
+# Check specific position
+spy_position = self.get_position(spy_asset)
+if spy_position:
+    quantity = spy_position.quantity
+    entry_price = spy_position.entry_price
+```
+
+### **Portfolio Value**
+```python
+# Get portfolio value
+portfolio_value = self.get_portfolio_value()
+cash = self.get_cash()
+```
+
+## **Logging and Debugging**
+
+### **Logging Standards**
+```python
+# Use self.log_message() for all logging
+self.log_message(f"Strategy initialized with parameters: {self.parameters}")
+self.log_message(f"Trade executed: {trade_details}")
+self.log_message(f"Error occurred: {error_message}")
+```
+
+### **Debug Information**
+```python
+# Log strategy state
+self.log_message(f"Current time: {self.get_datetime()}")
+self.log_message(f"Portfolio value: ${self.get_portfolio_value():.2f}")
+self.log_message(f"Active trades: {len(self.active_trades)}")
+```
+
+## **Backtesting Integration**
+
+### **Strategy Backtest Method**
+```python
+@classmethod
+def run_backtest(cls, backtesting_class, start_date, end_date, **kwargs):
+    """Run backtest for the strategy"""
+    strategy = cls(
+        name="BacktestStrategy",
+        parameters=cls.parameters
+    )
+    
+    backtest = backtesting_class(
+        start_date,
+        end_date,
+        benchmark_asset="SPY",
+        **kwargs
+    )
+    
+    return backtest.run(strategy)
+```
+
+### **Backtest Configuration**
+```python
+# Common backtest parameters
+backtest_params = {
+    "benchmark_asset": "SPY",
+    "show_plot": True,
+    "show_tearsheet": False,  # Disable for performance
+    "buy_trading_fees": [],
+    "sell_trading_fees": [],
+}
+```
+
+## **Performance Optimization**
+
+### **Polling Intervals**
+```python
+# Adjust sleeptime based on strategy needs
+self.sleeptime = "5M"   # 5-minute intervals (default)
+self.sleeptime = "1M"   # 1-minute intervals (during active trades)
+self.sleeptime = "15M"  # 15-minute intervals (less active periods)
+```
+
+### **Data Caching**
+```python
+# Cache frequently used data
+self._cached_zones = None
+self._last_zone_update = None
+
+def get_zones(self):
+    # Only recalculate zones if needed
+    if (self._cached_zones is None or 
+        self._last_zone_update != self.get_datetime().date()):
+        self._cached_zones = self.calculate_zones()
+        self._last_zone_update = self.get_datetime().date()
+    return self._cached_zones
+```
+
+## **Error Handling Patterns**
+
+### **Graceful Degradation**
+```python
+def safe_get_historical_data(self, asset, count, timeframe):
+    """Safely get historical data with error handling"""
+    try:
+        bars = self.get_historical_prices(asset, count, timeframe)
+        if bars is None or len(bars) < count * 0.8:  # Allow 20% missing data
+            self.log_message(f"Insufficient data: got {len(bars) if bars else 0}, need {count}")
+            return None
+        return bars
+    except Exception as e:
+        self.log_message(f"Error getting historical data: {e}")
+        return None
+```
+
+### **Strategy State Validation**
+```python
+def validate_strategy_state(self):
+    """Validate strategy state before trading"""
+    if not hasattr(self, 'daily_zones'):
+        self.log_message("Warning: daily_zones not initialized")
+        return False
+    
+    if self.get_cash() < 100:  # Minimum cash requirement
+        self.log_message("Warning: Insufficient cash for trading")
+        return False
+        
+    return True
+```
+
+## **Common Patterns**
+
+### **Daily State Reset**
+```python
+def before_market_opens(self):
+    """Reset all daily state variables"""
+    self.trades_today = 0
+    self.daily_zones = {}
+    self.active_trades = []
+    self.sleeptime = "5M"
+    self.log_message("Daily state reset complete")
+```
+
+### **Trade Lifecycle Management**
+```python
+def execute_trade(self, setup):
+    """Execute a trade and track its lifecycle"""
+    # 1. Validate setup
+    if not self.validate_setup(setup):
+        return
+        
+    # 2. Execute order
+    order = self.buy(setup['asset'], setup['quantity'])
+    if not order:
+        return
+        
+    # 3. Track trade
+    self.active_trades.append({
+        'order': order,
+        'setup': setup,
+        'entry_time': self.get_datetime(),
+        'entry_price': setup['entry_price']
+    })
+    
+    # 4. Switch to active monitoring
+    self.sleeptime = "1M"
+```
+
+### **Trade Monitoring**
+```python
+def monitor_active_trades(self):
+    """Monitor and manage active trades"""
+    for trade in self.active_trades[:]:  # Copy list to allow removal
+        if self.should_exit_trade(trade):
+            self.exit_trade(trade)
+            self.active_trades.remove(trade)
+    
+    # Reset to normal polling if no active trades
+    if not self.active_trades:
+        self.sleeptime = "5M"
+```
+
+## **Best Practices**
+
+### **Code Organization**
+- **Separate concerns** - Data access, analysis, order management
+- **Use descriptive names** - Clear variable and function names
+- **Document complex logic** - Explain trading decisions and algorithms
+- **Handle edge cases** - Consider market holidays, data gaps, etc.
+
+### **Testing Strategy**
+- **Start with small position sizes** - Test with 1 contract first
+- **Use single-day backtests** - Validate before full month runs
+- **Monitor performance** - Watch for memory leaks and slow execution
+- **Test error conditions** - Handle missing data, failed orders, etc.
+
+### **Performance Considerations**
+- **Minimize API calls** - Cache data when possible
+- **Use appropriate polling intervals** - Don't poll too frequently
+- **Handle large datasets** - Process data in chunks if needed
+- **Monitor memory usage** - Large position sizes can cause issues
+description:
+globs:
+alwaysApply: false
+---

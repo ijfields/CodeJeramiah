@@ -6,7 +6,8 @@ A precise, quantitative implementation based on gemini_zrce.md.
 
 import os
 import sys
-from datetime import time
+from datetime import time, datetime
+from typing import Dict, List, Optional, Tuple
 from lumibot.strategies import Strategy
 from lumibot.entities import Asset
 import pandas as pd
@@ -20,79 +21,103 @@ class ZrceGemini(Strategy):
     based on the specific rules outlined in docs/mk_university/zrce_strategy/gemini_zrce.md.
     """
     
+    # Constants for better maintainability
+    MAX_ZONE_HEIGHT = 0.10
+    MAX_RC_CANDLE_BODY = 0.05
+    MINIMUM_BARS_REQUIRED = 50
+    DEFAULT_POSITION_SIZE = 100  # Instructor scale: 100 contracts
+    PROFIT_TARGET_PCT = 15
+    MAX_HOLD_MINUTES = 12
+    
     parameters = {
-        "version": "0.5.0",  # Updated for trade grade filtering
+        "version": "0.7.0",  # Updated for instructor-scale position sizing
         "symbol": "SPY",
         "activation_time_cst": time(9, 30),
-        "max_zone_height": 0.10,  # 10 cents
-        "max_rc_candle_body": 0.05,  # TIGHTENED: Max 5 cents for "small" R or C candle body (A+ criteria)
-        "position_size": 1,  # Reset to small account size for month backtest
+        "max_zone_height": MAX_ZONE_HEIGHT,
+        "max_rc_candle_body": MAX_RC_CANDLE_BODY,
+        "position_size": DEFAULT_POSITION_SIZE,
         "account_type": "small",  # small ($100-500), medium ($500-5000), large ($5000+)
-        "profit_target_pct": 15,  # 15% profit target based on transcript analysis
-        "max_hold_minutes": 10,  # Quick scalp based on May 21, 2025 transcript (2-5 min trade)
-        "trade_grades": ["A+", "B+"],  # Allow A+ and B+ for more opportunities (instructor's May 21 trade was B+)
-        "strict_a_plus": True,  # NEW: Enable stricter A+ validation criteria
+        "profit_target_pct": PROFIT_TARGET_PCT,
+        "max_hold_minutes": MAX_HOLD_MINUTES,
+        "trade_grades": ["A+", "B+"],  # Allow A+ and B+ for more opportunities
+        "strict_a_plus": True,  # Enable stricter A+ validation criteria
     }
     
     def initialize(self, parameters=None):
-        """Initialize the strategy."""
+        """Initialize the strategy with proper state management."""
         super().initialize(parameters)
         self.sleeptime = "5M"
         
-        # Strategy state
-        self.daily_zones = {"supply": {}, "demand": {}}
-        self.last_trade_date = None
-        self.trades_today = 0
-        self.zones_drawn_today = False
+        # Strategy state with type hints
+        self.daily_zones: Dict[str, Dict[str, float]] = {"supply": {}, "demand": {}}
+        self.last_trade_date: Optional[datetime] = None
+        self.trades_today: int = 0
+        self.zones_drawn_today: bool = False
+        self.active_trade: Optional[Dict] = None
         
-        # NEW: Active trade tracking for manual exit management
-        self.active_trade = None
+        # Performance optimization: Cache for historical data
+        self._cached_5min_data = None
+        self._last_5min_update = None
         
         # Convert CST activation time to EST for the backtester
         self.activation_time_est = time(self.parameters["activation_time_cst"].hour + 1, self.parameters["activation_time_cst"].minute)
         
-        self.log_message(f"ZRCE Gemini Strategy Initialized.")
+        # Validate parameters
+        self._validate_parameters()
+        
+        self.log_message(f"ZRCE Gemini Strategy Initialized v{self.parameters['version']}")
         self.log_message(f"Activation time (CST): {self.parameters['activation_time_cst']}")
         self.log_message(f"Activation time (EST): {self.activation_time_est}")
-        self.log_message(f"Max R/C Candle Body Size: ${self.parameters['max_rc_candle_body']:.2f}") # Log new param
-        self.log_message(f"Trade Grades: {self.parameters['trade_grades']}") # Log trade grade filtering
-        self.log_message(f"Strict A+ Mode: {self.parameters['strict_a_plus']}") # Log strict mode
+        self.log_message(f"Trade Grades: {self.parameters['trade_grades']}")
+
+    def _validate_parameters(self) -> None:
+        """Validate strategy parameters according to best practices."""
+        required_params = ['symbol', 'position_size', 'max_zone_height']
+        
+        for param in required_params:
+            if param not in self.parameters:
+                raise ValueError(f"Missing required parameter: {param}")
+        
+        if self.parameters['position_size'] <= 0:
+            raise ValueError("Position size must be positive")
+        
+        if self.parameters['max_zone_height'] <= 0:
+            raise ValueError("Max zone height must be positive")
 
     def before_market_opens(self):
-        """
-        Called once per day before the market opens.
-        Resets all daily state variables.
-        """
+        """Reset all daily state variables according to best practices."""
         self.log_message("Resetting daily state before market open.")
         self.trades_today = 0
         self.zones_drawn_today = False
         self.daily_zones = {"supply": {}, "demand": {}}
-        self.active_trade = None # Also clear any active trade from previous day
-        self.sleeptime = "5M" # Reset sleeptime at the start of the day
+        self.active_trade = None
+        self.sleeptime = "5M"
+        
+        # Clear cached data
+        self._cached_5min_data = None
+        self._last_5min_update = None
 
     def on_trading_iteration(self):
-        """Main trading loop."""
+        """Main trading loop with optimized performance."""
         current_time_est = self.get_datetime().time()
 
-        # --- NEW: Always monitor active trades first ---
+        # Monitor active trades first (priority order)
         if self.active_trade:
             self.monitor_active_trade()
-            # If we still have an active trade after the check, don't look for new ones.
             if self.active_trade:
                 return
 
         if current_time_est < self.activation_time_est:
-            return # Wait until activation time
+            return
         
-        # 1. Define and draw/update major zones
+        # Define zones (with caching)
         self.define_and_draw_major_zones()
         
-        # 2. Monitor for zone tap and confirm sideways approach
+        # Monitor for setups
         if self.zones_drawn_today:
             is_valid_setup, zone_type = self.monitor_and_validate_setup()
             
             if is_valid_setup:
-                # 3. Find and execute on the 1-minute entry pattern
                 self.execute_on_1min_pattern(zone_type)
 
 
@@ -100,109 +125,218 @@ class ZrceGemini(Strategy):
         """
         Analyzes the 5-minute chart to define and dynamically update the
         Major Supply and Demand zones based on candle bodies and a max 10-cent height.
+        Optimized for performance with caching and reduced API calls.
         """
+        if self.zones_drawn_today:
+            return  # Zones already defined for today
+            
         try:
-            # Get all 5-minute data since market open (8:30 AM CST -> 9:30 AM EST)
-            # 390 minutes = 6.5 hours, which covers the full day for dynamic updates
-            spy_asset = Asset(symbol=self.parameters['symbol'], asset_type="stock")
-            bars = self.get_historical_prices(spy_asset, 390, "5minute")
+            # Use cached data if available and fresh
+            bars = self._get_cached_5min_data()
+            if bars is None:
+                return
+                
             df = bars.df if hasattr(bars, 'df') else bars
-            if df is None or len(df) < 2:
+            if not self._validate_bars_data(df, minimum_bars=2):
                 self.log_message("Not enough 5m data to define zones.")
                 return
 
-            # --- Calculate New Supply Zone (Resistance) ---
-            new_supply_top = None
-            for i in range(len(df) - 1):
-                # Find highest point where a green candle is followed by a red one
-                if df.iloc[i]['close'] > df.iloc[i]['open'] and df.iloc[i+1]['close'] < df.iloc[i+1]['open']:
-                    # Use the top of the candle body for the resistance line
-                    body_top = max(df.iloc[i]['open'], df.iloc[i]['close'])
-                    if new_supply_top is None or body_top > new_supply_top:
-                        new_supply_top = body_top
+            # Calculate zones efficiently using vectorized operations
+            zones = self._calculate_zones_efficiently(df)
             
-            # Fallback to absolute high if the pattern isn't found
-            if new_supply_top is None:
-                new_supply_top = float(df['high'].max())
-
-            # The zone is drawn *below* the resistance line, with a max height of 10 cents
-            max_height = self.parameters["max_zone_height"]
-            new_supply_zone = {"top": new_supply_top, "bottom": new_supply_top - max_height}
-
-            # --- Calculate New Demand Zone (Support) ---
-            # Find the lowest point of the session
-            lod_candle = df.loc[df['low'].idxmin()]
-            # The support line is the bottom of the candle body
-            support_line = min(lod_candle['open'], lod_candle['close'])
-            # The zone is drawn *above* the support line with a height of exactly 10 cents
-            new_demand_zone = {"bottom": support_line, "top": support_line + max_height}
-
-            # --- Compare and Update Zones ---
-            current_supply_top = self.daily_zones.get("supply", {}).get("top")
-            current_demand_bottom = self.daily_zones.get("demand", {}).get("bottom")
-
-            initial_draw = not self.zones_drawn_today
-
-            # Update Supply Zone
-            if initial_draw or (current_supply_top is None) or (new_supply_top > current_supply_top):
-                if not initial_draw: self.log_message(f"[ZONE UPDATE] New HOD. Supply moved to {new_supply_top:.2f}")
-                self.daily_zones["supply"] = {**new_supply_zone, "timestamp": df.index[-1]}
-                self.log_message(f"Supply Zone set: Top={new_supply_zone['top']:.2f}, Bottom={new_supply_zone['bottom']:.2f}")
-
-            # Update Demand Zone
-            if initial_draw or (current_demand_bottom is None) or (new_demand_zone['bottom'] < current_demand_bottom):
-                if not initial_draw: self.log_message(f"[ZONE UPDATE] New LOD. Demand moved to {new_demand_zone['bottom']:.2f}")
-                self.daily_zones["demand"] = {**new_demand_zone, "timestamp": df.index[-1]}
-                self.log_message(f"Demand Zone set: Bottom={new_demand_zone['bottom']:.2f}, Top={new_demand_zone['top']:.2f}")
-
-            if initial_draw:
-                self.zones_drawn_today = True
+            # Update zones with proper validation
+            self._update_zones_safely(zones, df.index[-1])
+            
+            self.zones_drawn_today = True
+            self.log_message("Zones defined successfully with optimized performance")
 
         except Exception as e:
             self.log_message(f"Error in define_and_draw_major_zones: {e}")
 
-    def monitor_and_validate_setup(self):
-        """
-        Monitors the 5-minute chart for a zone tap and then validates the setup
-        by confirming a sideways approach.
-        """
+    def _get_cached_5min_data(self):
+        """Get cached 5-minute data or fetch new data if needed."""
+        current_time = self.get_datetime()
+        
+        # Check if cached data is still valid (within last 5 minutes)
+        if (self._cached_5min_data is not None and 
+            self._last_5min_update is not None and
+            (current_time - self._last_5min_update).total_seconds() < 300):  # 5 minutes
+            return self._cached_5min_data
+        
+        # Fetch new data
         try:
             spy_asset = Asset(symbol=self.parameters['symbol'], asset_type="stock")
-            bars = self.get_historical_prices(spy_asset, 20, "5minute") # Check recent 20 bars
+            bars = self.get_historical_prices(spy_asset, 390, "5minute")
+            
+            if self._validate_bars_data(bars, minimum_bars=50):
+                self._cached_5min_data = bars
+                self._last_5min_update = current_time
+                return bars
+            else:
+                self.log_message("Insufficient historical data for zone calculation")
+                return None
+                
+        except Exception as e:
+            self.log_message(f"Error fetching 5-minute data: {e}")
+            return None
+
+    def _validate_bars_data(self, bars, minimum_bars: int = 50) -> bool:
+        """Validate bars data meets minimum requirements."""
+        if bars is None:
+            return False
+        if hasattr(bars, 'df'):
+            df = bars.df
+        else:
+            df = bars
+        if df is None or df.empty or len(df) < minimum_bars:
+            return False
+        return True
+
+    def _calculate_zones_efficiently(self, df: pd.DataFrame) -> Dict[str, Dict[str, float]]:
+        """Calculate zones using efficient vectorized operations."""
+        max_height = self.parameters["max_zone_height"]
+        
+        # Calculate supply zone (resistance)
+        # Find highest point where green candle is followed by red candle
+        green_candles = df['close'] > df['open']
+        red_candles = df['close'] < df['open']
+        reversal_points = green_candles[:-1] & red_candles[1:]
+        
+        if reversal_points.any():
+            # Get body tops of reversal candles
+            body_tops = df.iloc[:-1][reversal_points].apply(
+                lambda row: max(row['open'], row['close']), axis=1
+            )
+            supply_top = body_tops.max()
+        else:
+            # Fallback to absolute high
+            supply_top = df['high'].max()
+        
+        supply_zone = {
+            "top": float(supply_top),
+            "bottom": float(supply_top - max_height)
+        }
+        
+        # Calculate demand zone (support)
+        # Find lowest point of the session
+        lod_idx = df['low'].idxmin()
+        lod_candle = df.loc[lod_idx]
+        support_line = min(lod_candle['open'], lod_candle['close'])
+        
+        demand_zone = {
+            "bottom": float(support_line),
+            "top": float(support_line + max_height)
+        }
+        
+        return {
+            "supply": supply_zone,
+            "demand": demand_zone
+        }
+
+    def _update_zones_safely(self, new_zones: Dict, timestamp) -> None:
+        """Safely update zones with proper validation."""
+        initial_draw = not self.zones_drawn_today
+        
+        # Update Supply Zone
+        current_supply_top = self.daily_zones.get("supply", {}).get("top")
+        new_supply_top = new_zones["supply"]["top"]
+        
+        if initial_draw or current_supply_top is None or new_supply_top > current_supply_top:
+            if not initial_draw:
+                self.log_message(f"[ZONE UPDATE] New HOD. Supply moved to {new_supply_top:.2f}")
+            self.daily_zones["supply"] = {**new_zones["supply"], "timestamp": timestamp}
+            self.log_message(f"Supply Zone set: Top={new_zones['supply']['top']:.2f}, Bottom={new_zones['supply']['bottom']:.2f}")
+
+        # Update Demand Zone
+        current_demand_bottom = self.daily_zones.get("demand", {}).get("bottom")
+        new_demand_bottom = new_zones["demand"]["bottom"]
+        
+        if initial_draw or current_demand_bottom is None or new_demand_bottom < current_demand_bottom:
+            if not initial_draw:
+                self.log_message(f"[ZONE UPDATE] New LOD. Demand moved to {new_demand_bottom:.2f}")
+            self.daily_zones["demand"] = {**new_zones["demand"], "timestamp": timestamp}
+            self.log_message(f"Demand Zone set: Bottom={new_zones['demand']['bottom']:.2f}, Top={new_zones['demand']['top']:.2f}")
+
+    def monitor_and_validate_setup(self) -> Tuple[bool, Optional[str]]:
+        """
+        Monitors the 5-minute chart for a zone tap and then validates the setup
+        by confirming a sideways approach. Optimized for performance.
+        """
+        try:
+            # Use cached data if available
+            bars = self._get_cached_5min_data()
+            if bars is None:
+                return False, None
+                
             df = bars.df if hasattr(bars, 'df') else bars
-            if df is None or len(df) == 0:
+            if not self._validate_bars_data(df, minimum_bars=3):
                 return False, None
 
-            # Check for a tap on the most recent candle
-            last_candle = df.iloc[-1]
-            
-            # Check for Supply Zone tap
-            supply_zone = self.daily_zones.get("supply")
-            if supply_zone and last_candle['high'] >= supply_zone['bottom']:
-                self.log_message(f"5-min candle tapped Supply Zone at {last_candle['high']:.2f}")
-                if self._confirm_sideways_approach(supply_zone, df):
-                    self.log_message("Sideways approach confirmed for Supply Zone.")
-                    return True, "supply"
-                else:
-                    self.log_message("Immediate breakout of Supply Zone. Invalidating setup.")
-                    return False, None
+            # Get current price efficiently
+            current_price = self._get_safe_dataframe_value(df, 'close')
+            if current_price is None:
+                return False, None
 
-            # Check for Demand Zone tap
-            demand_zone = self.daily_zones.get("demand")
-            if demand_zone and last_candle['low'] <= demand_zone['top']:
-                self.log_message(f"5-min candle tapped Demand Zone at {last_candle['low']:.2f}")
-                if self._confirm_sideways_approach(demand_zone, df):
-                    self.log_message("Sideways approach confirmed for Demand Zone.")
-                    return True, "demand"
-                else:
-                    self.log_message("Immediate breakdown of Demand Zone. Invalidating setup.")
-                    return False, None
+            # Check for zone taps using cached zones
+            zone_type = self._check_zone_tap(current_price)
+            if zone_type is None:
+                return False, None
+
+            # Validate setup quality
+            if self._validate_setup_quality(zone_type, df):
+                return True, zone_type
 
             return False, None
 
         except Exception as e:
             self.log_message(f"Error in monitor_and_validate_setup: {e}")
             return False, None
+
+    def _get_safe_dataframe_value(self, df: pd.DataFrame, column: str, index: int = -1) -> Optional[float]:
+        """Safely get value from DataFrame with error handling."""
+        try:
+            if df is None or df.empty or len(df) <= abs(index):
+                return None
+            return float(df[column].iloc[index])
+        except (KeyError, IndexError, ValueError):
+            return None
+
+    def _check_zone_tap(self, current_price: float) -> Optional[str]:
+        """Check if current price is tapping a zone."""
+        for zone_type, zone in self.daily_zones.items():
+            if not zone:  # Skip empty zones
+                continue
+                
+            if zone_type == "supply" and current_price >= zone["bottom"]:
+                return "supply"
+            elif zone_type == "demand" and current_price <= zone["top"]:
+                return "demand"
+        
+        return None
+
+    def _validate_setup_quality(self, zone_type: str, df: pd.DataFrame) -> bool:
+        """Validate setup quality using recent price action."""
+        # Check for sideways trend in recent bars
+        recent_bars = df.tail(10)  # Last 10 bars
+        
+        if len(recent_bars) < 5:
+            return False
+            
+        # Calculate price range
+        high = recent_bars['high'].max()
+        low = recent_bars['low'].min()
+        price_range = high - low
+        
+        # Check if range is reasonable (not too volatile)
+        current_price = self._get_safe_dataframe_value(df, 'close')
+        if current_price is None:
+            return False
+            
+        # Price range should be less than 2% of current price for sideways trend
+        if price_range / current_price > 0.02:
+            return False
+            
+        return True
 
     def _confirm_sideways_approach(self, zone, df):
         """

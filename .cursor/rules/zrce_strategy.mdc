@@ -1,0 +1,193 @@
+# ZRCE Trading Strategy Development Rules
+
+## **Strategy Architecture & Performance**
+
+### **Historical Data Management**
+- **Minimize `get_historical_prices()` calls** - These are the primary performance bottleneck
+- **Cache zone calculations** - Don't recalculate zones multiple times per iteration
+- **Use single timeframe when possible** - Avoid switching between 5min and 1min unnecessarily
+- **Batch historical requests** - Get more data in one call rather than multiple small calls
+
+### **Strategy State Management**
+- **Reset daily state in `before_market_opens()`**:
+  ```python
+  def before_market_opens(self):
+      self.trades_today = 0
+      self.zones_drawn_today = False
+      self.daily_zones = {"supply": {}, "demand": {}}
+      self.active_trade = None
+      self.sleeptime = "5M"
+  ```
+
+- **Track active trades properly** - Use `self.active_trade` dictionary with all necessary fields
+- **Monitor trades first** - Always check active trades before looking for new setups
+
+## **ZRCE Pattern Implementation**
+
+### **Zone Definition**
+- **Major zones only** - Focus on significant supply/demand levels
+- **Zone height limits** - Use `max_zone_height` parameter (default 0.10)
+- **Single zone per type** - One supply, one demand zone per day
+- **Zone validation** - Ensure zones have sufficient price action
+
+### **Entry Pattern Detection**
+- **ZRC Pattern Components**:
+  - **Z**: Zone tap/approach
+  - **R**: Reversal candle (small body < 0.05)
+  - **C**: Confirmation candle (small body < 0.05)
+  - **E**: Entry on next candle
+
+- **A+ Setup Criteria**:
+  ```python
+  def grade_setup_quality(self, zone_type, r_candle, c_candle, entry_candle):
+      # 1. Small R/C candle bodies
+      # 2. Major zone validation
+      # 3. Sideways trend confirmation
+      # 4. Proper risk/reward ratio (4:1 minimum)
+      # 5. Clean price action
+  ```
+
+### **Trade Grading System**
+- **A+**: Perfect setup, all 5 criteria met
+- **B+**: Good setup, 4/5 criteria met
+- **C+**: Acceptable setup, 3/5 criteria met
+- **D+**: Poor setup, 2/5 criteria met
+- **F**: Failed setup, 1/5 or 0/5 criteria met
+
+## **Exit Strategy Implementation**
+
+### **Zone-Based Exits (Primary)**
+- **TP1**: First zone-based take profit level
+- **TP2**: Second zone-based take profit level
+- **SL1**: Zone-based stop loss (top/bottom of major zones)
+
+### **Fallback Exits (Secondary)**
+- **15% profit target**: Portfolio-based profit exit
+- **20% stop loss**: Portfolio-based loss exit
+- **12-minute max hold**: Time-based safety exit
+
+### **Exit Priority Order**
+1. Zone-based TP1/TP2 hits
+2. Zone-based SL1 hits
+3. Portfolio-based profit/loss targets
+4. Time-based max hold
+
+## **Code Quality & Structure**
+
+### **Error Handling**
+- **Wrap historical calls in try/except**:
+  ```python
+  try:
+      bars = self.get_historical_prices(spy_asset, 200, "5minute")
+      if bars is None or len(bars) < 50:
+          return
+  except Exception as e:
+      self.log_message(f"Error getting historical data: {e}")
+      return
+  ```
+
+- **Validate data before processing** - Check for None, empty DataFrames, insufficient bars
+- **Graceful degradation** - Continue strategy execution even if some components fail
+
+### **Logging Standards**
+- **Use `self.log_message()` for all logging**
+- **Include context in log messages**:
+  ```python
+  self.log_message(f"Trade executed: {option_right} {strike} {zone_type} {grade}")
+  self.log_message(f"Trade exited: {exit_reason}")
+  ```
+
+### **Parameter Management**
+- **Centralize parameters in `self.parameters`**:
+  ```python
+  parameters = {
+      "version": "0.6.0",
+      "symbol": "SPY",
+      "max_zone_height": 0.10,
+      "max_rc_candle_body": 0.05,
+      "position_size": 1,
+      "trade_grades": ["A+", "B+"],
+      "strict_a_plus": True,
+  }
+  ```
+
+## **Backtesting & Validation**
+
+### **Performance Optimization**
+- **Test single days first** - Validate strategy before full month backtests
+- **Use small position sizes** - Start with 1 contract for testing
+- **Monitor memory usage** - Large position sizes can cause memory issues
+- **Add progress logging** - Show backtest progress for long runs
+
+### **Data Validation**
+- **Check data availability** - Ensure historical data exists for test dates
+- **Handle weekends/holidays** - Skip non-trading days gracefully
+- **Validate option expiration** - Ensure options exist for strike/expiration combinations
+
+### **Results Analysis**
+- **Review trade logs** - Check individual trade execution and exits
+- **Analyze win rate** - Target 70%+ for A+ setups
+- **Validate risk/reward** - Ensure proper 4:1 or 8:1 ratios
+- **Check trade duration** - A+ trades should be 2-5 minutes
+
+## **Documentation Standards**
+
+### **Strategy Documentation**
+- **Update version numbers** - Increment version for significant changes
+- **Document parameter changes** - Explain why parameters were modified
+- **Track performance metrics** - Log win rates, profit factors, max drawdowns
+
+### **Code Comments**
+- **Explain complex logic** - Comment on zone detection, pattern recognition
+- **Document trade decisions** - Why trades were taken or rejected
+- **Note performance considerations** - Highlight optimization opportunities
+
+## **Testing & Validation**
+
+### **Unit Testing**
+- **Test individual functions** - Validate zone detection, pattern recognition
+- **Mock historical data** - Use test data for consistent validation
+- **Test edge cases** - Handle missing data, invalid zones, etc.
+
+### **Integration Testing**
+- **Validate against known trades** - Test against instructor's profitable examples
+- **Compare with match cards** - Ensure strategy identifies A+ setups correctly
+- **Backtest performance** - Verify strategy doesn't get stuck or crash
+
+## **Common Pitfalls to Avoid**
+
+### **Performance Issues**
+- ❌ **Multiple historical calls per iteration**
+- ❌ **Complex calculations in tight loops**
+- ❌ **Large position sizes during testing**
+- ❌ **No progress logging for long backtests**
+
+### **Logic Errors**
+- ❌ **Not resetting daily state**
+- ❌ **Missing trade monitoring**
+- ❌ **Incorrect exit priority order**
+- ❌ **Poor error handling**
+
+### **Data Issues**
+- ❌ **Not validating historical data**
+- ❌ **Ignoring weekends/holidays**
+- ❌ **Invalid option parameters**
+- ❌ **Missing timezone conversions**
+
+## **Best Practices**
+
+### **Strategy Development**
+- **Start simple** - Build basic functionality first, optimize later
+- **Test frequently** - Validate changes with single-day backtests
+- **Document changes** - Keep track of what works and what doesn't
+- **Monitor performance** - Watch for memory leaks and slow execution
+
+### **Code Organization**
+- **Separate concerns** - Zone detection, pattern recognition, trade execution
+- **Use clear naming** - Descriptive function and variable names
+- **Maintain consistency** - Follow established patterns throughout
+- **Version control** - Commit working versions before major changes
+description:
+globs:
+alwaysApply: false
+---

@@ -1,0 +1,397 @@
+# Python Best Practices for Trading Strategy Development
+
+## **Import Organization**
+
+### **Standard Library Imports**
+```python
+import os
+import sys
+from datetime import datetime, time, timedelta
+from typing import Dict, List, Optional, Tuple
+```
+
+### **Third-Party Imports**
+```python
+import pandas as pd
+import numpy as np
+from lumibot.strategies import Strategy
+from lumibot.entities import Asset
+```
+
+### **Local Imports**
+```python
+# Add project root to path for imports
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+```
+
+## **Type Hints and Documentation**
+
+### **Function Signatures**
+```python
+def calculate_zone_based_take_profits(
+    self, 
+    zone_type: str, 
+    entry_price: float
+) -> Tuple[float, float]:
+    """
+    Calculate zone-based take profit levels.
+    
+    Args:
+        zone_type: Type of zone ('supply' or 'demand')
+        entry_price: Entry price for the trade
+        
+    Returns:
+        Tuple of (tp1_price, tp2_price)
+    """
+```
+
+### **Variable Type Hints**
+```python
+# Strategy state variables
+self.daily_zones: Dict[str, Dict[str, float]] = {"supply": {}, "demand": {}}
+self.active_trade: Optional[Dict] = None
+self.trades_today: int = 0
+```
+
+## **Data Handling Patterns**
+
+### **Pandas DataFrame Operations**
+```python
+# Safe DataFrame access
+def get_safe_dataframe_value(df: pd.DataFrame, column: str, index: int = -1) -> Optional[float]:
+    """Safely get value from DataFrame with error handling"""
+    try:
+        if df is None or df.empty or len(df) <= abs(index):
+            return None
+        return float(df[column].iloc[index])
+    except (KeyError, IndexError, ValueError):
+        return None
+
+# Usage
+current_price = get_safe_dataframe_value(bars.df, 'close')
+if current_price is None:
+    return
+```
+
+### **Data Validation**
+```python
+def validate_bars_data(bars, minimum_bars: int = 50) -> bool:
+    """Validate bars data meets minimum requirements"""
+    if bars is None:
+        return False
+    if len(bars) < minimum_bars:
+        return False
+    if bars.df.empty:
+        return False
+    return True
+```
+
+## **Error Handling Patterns**
+
+### **Context-Specific Error Handling**
+```python
+def safe_historical_data_call(self, asset, count: int, timeframe: str):
+    """Safely call get_historical_prices with comprehensive error handling"""
+    try:
+        bars = self.get_historical_prices(asset, count, timeframe)
+        if not validate_bars_data(bars, count // 2):  # Allow 50% missing data
+            self.log_message(f"Insufficient data for {timeframe} timeframe")
+            return None
+        return bars
+    except Exception as e:
+        self.log_message(f"Error getting {timeframe} data: {str(e)}")
+        return None
+```
+
+### **Graceful Degradation**
+```python
+def execute_with_fallback(self, primary_method, fallback_method, *args, **kwargs):
+    """Execute primary method with fallback if it fails"""
+    try:
+        result = primary_method(*args, **kwargs)
+        if result is not None:
+            return result
+    except Exception as e:
+        self.log_message(f"Primary method failed: {e}")
+    
+    try:
+        return fallback_method(*args, **kwargs)
+    except Exception as e:
+        self.log_message(f"Fallback method also failed: {e}")
+        return None
+```
+
+## **Performance Optimization**
+
+### **Caching Patterns**
+```python
+from functools import lru_cache
+from datetime import date
+
+class DataCache:
+    def __init__(self):
+        self._cache = {}
+        self._cache_dates = {}
+    
+    def get_cached_data(self, key: str, current_date: date, max_age_hours: int = 24):
+        """Get cached data if it's still fresh"""
+        if key not in self._cache:
+            return None
+            
+        cache_date = self._cache_dates.get(key)
+        if cache_date is None:
+            return None
+            
+        age_hours = (datetime.now() - cache_date).total_seconds() / 3600
+        if age_hours > max_age_hours:
+            del self._cache[key]
+            del self._cache_dates[key]
+            return None
+            
+        return self._cache[key]
+    
+    def set_cached_data(self, key: str, data):
+        """Cache data with current timestamp"""
+        self._cache[key] = data
+        self._cache_dates[key] = datetime.now()
+```
+
+### **Efficient Data Processing**
+```python
+def process_bars_efficiently(bars_df: pd.DataFrame) -> Dict[str, float]:
+    """Process bars data efficiently using vectorized operations"""
+    if bars_df.empty:
+        return {}
+    
+    # Use vectorized operations instead of loops
+    result = {
+        'high': bars_df['high'].max(),
+        'low': bars_df['low'].min(),
+        'close': bars_df['close'].iloc[-1],
+        'volume': bars_df['volume'].sum(),
+        'avg_price': (bars_df['high'] + bars_df['low']) / 2
+    }
+    
+    return result
+```
+
+## **Configuration Management**
+
+### **Parameter Validation**
+```python
+def validate_parameters(parameters: Dict) -> bool:
+    """Validate strategy parameters"""
+    required_params = ['symbol', 'position_size', 'max_zone_height']
+    
+    for param in required_params:
+        if param not in parameters:
+            raise ValueError(f"Missing required parameter: {param}")
+    
+    # Validate parameter values
+    if parameters['position_size'] <= 0:
+        raise ValueError("Position size must be positive")
+    
+    if parameters['max_zone_height'] <= 0:
+        raise ValueError("Max zone height must be positive")
+    
+    return True
+```
+
+### **Environment Configuration**
+```python
+import os
+from dotenv import load_dotenv
+
+def load_trading_config():
+    """Load trading configuration from environment"""
+    load_dotenv()
+    
+    config = {
+        'polygon_api_key': os.getenv('POLYGON_API_KEY'),
+        'alpaca_api_key': os.getenv('ALPACA_API_KEY'),
+        'alpaca_secret_key': os.getenv('ALPACA_SECRET_KEY'),
+        'paper_trading': os.getenv('PAPER_TRADING', 'true').lower() == 'true'
+    }
+    
+    # Validate required keys
+    missing_keys = [key for key, value in config.items() if not value]
+    if missing_keys:
+        raise ValueError(f"Missing required environment variables: {missing_keys}")
+    
+    return config
+```
+
+## **Testing Patterns**
+
+### **Mock Data Creation**
+```python
+def create_mock_bars_data(
+    start_date: datetime, 
+    end_date: datetime, 
+    interval_minutes: int = 5
+) -> pd.DataFrame:
+    """Create mock bars data for testing"""
+    import numpy as np
+    
+    # Generate timestamps
+    timestamps = pd.date_range(start_date, end_date, freq=f'{interval_minutes}T')
+    
+    # Generate mock price data
+    base_price = 100.0
+    price_changes = np.random.normal(0, 0.5, len(timestamps))
+    prices = base_price + np.cumsum(price_changes)
+    
+    # Create DataFrame
+    df = pd.DataFrame({
+        'timestamp': timestamps,
+        'open': prices,
+        'high': prices + np.random.uniform(0, 0.2, len(timestamps)),
+        'low': prices - np.random.uniform(0, 0.2, len(timestamps)),
+        'close': prices + np.random.uniform(-0.1, 0.1, len(timestamps)),
+        'volume': np.random.randint(1000, 10000, len(timestamps))
+    })
+    
+    return df
+```
+
+### **Strategy Testing**
+```python
+def test_strategy_functionality():
+    """Test strategy functionality with mock data"""
+    # Create mock strategy
+    strategy = ZrceGemini()
+    
+    # Create mock data
+    mock_bars = create_mock_bars_data(
+        datetime(2025, 5, 21, 9, 30),
+        datetime(2025, 5, 21, 16, 0)
+    )
+    
+    # Test zone detection
+    zones = strategy.define_major_zones(mock_bars)
+    assert zones is not None
+    assert 'supply' in zones or 'demand' in zones
+    
+    # Test pattern detection
+    pattern = strategy.detect_zrc_pattern(mock_bars, zones)
+    # Add assertions based on expected behavior
+```
+
+## **Logging and Debugging**
+
+### **Structured Logging**
+```python
+import logging
+from datetime import datetime
+
+def setup_strategy_logging(strategy_name: str) -> logging.Logger:
+    """Setup structured logging for strategy"""
+    logger = logging.getLogger(strategy_name)
+    logger.setLevel(logging.INFO)
+    
+    # Create formatter
+    formatter = logging.Formatter(
+        '%(asctime)s | %(levelname)s | %(name)s | %(message)s'
+    )
+    
+    # Create file handler
+    file_handler = logging.FileHandler(f'logs/{strategy_name}.log')
+    file_handler.setFormatter(formatter)
+    logger.addHandler(file_handler)
+    
+    return logger
+
+# Usage in strategy
+self.logger = setup_strategy_logging(self.__class__.__name__)
+self.logger.info(f"Strategy initialized with parameters: {self.parameters}")
+```
+
+### **Performance Monitoring**
+```python
+import time
+from contextlib import contextmanager
+
+@contextmanager
+def performance_monitor(operation_name: str):
+    """Context manager for monitoring operation performance"""
+    start_time = time.time()
+    try:
+        yield
+    finally:
+        elapsed_time = time.time() - start_time
+        print(f"{operation_name} took {elapsed_time:.2f} seconds")
+
+# Usage
+with performance_monitor("Zone calculation"):
+    zones = self.calculate_zones()
+```
+
+## **Code Quality**
+
+### **Function Length and Complexity**
+- **Keep functions under 50 lines** - Break complex functions into smaller ones
+- **Single responsibility** - Each function should do one thing well
+- **Clear naming** - Function names should describe what they do
+
+### **Variable Naming**
+```python
+# Good naming examples
+entry_price = bars.df['close'].iloc[-1]
+stop_loss_price = zone_bottom
+take_profit_price = entry_price + (entry_price - stop_loss_price) * 2
+time_in_trade_minutes = (current_time - entry_time).total_seconds() / 60
+
+# Avoid generic names
+price = bars.df['close'].iloc[-1]  # Too generic
+sl = zone_bottom  # Abbreviation
+t = (current_time - entry_time).total_seconds() / 60  # Too short
+```
+
+### **Constants and Magic Numbers**
+```python
+# Define constants at module level
+MAX_ZONE_HEIGHT = 0.10
+MAX_RC_CANDLE_BODY = 0.05
+MINIMUM_BARS_REQUIRED = 50
+DEFAULT_POSITION_SIZE = 1
+PROFIT_TARGET_PCT = 15
+MAX_HOLD_MINUTES = 12
+
+# Use constants instead of magic numbers
+if candle_body_size > MAX_RC_CANDLE_BODY:
+    return False
+```
+
+## **Memory Management**
+
+### **DataFrame Memory Optimization**
+```python
+def optimize_dataframe_memory(df: pd.DataFrame) -> pd.DataFrame:
+    """Optimize DataFrame memory usage"""
+    for col in df.columns:
+        if df[col].dtype == 'float64':
+            df[col] = df[col].astype('float32')
+        elif df[col].dtype == 'int64':
+            df[col] = df[col].astype('int32')
+    return df
+
+# Usage
+bars_df = optimize_dataframe_memory(bars.df)
+```
+
+### **Garbage Collection**
+```python
+import gc
+
+def cleanup_memory():
+    """Force garbage collection to free memory"""
+    gc.collect()
+
+# Call periodically during long backtests
+if self.get_datetime().minute % 30 == 0:  # Every 30 minutes
+    cleanup_memory()
+```
+description:
+globs:
+alwaysApply: false
+---
