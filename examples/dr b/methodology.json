@@ -1,0 +1,2111 @@
+{
+  "last_updated": "2025-08-26T11:04:27.122914",
+  "videos_analyzed": 87,
+  "playlists_analyzed": 0,
+  "scanners_generated": 0,
+  "key_components": {
+    "ttm_squeeze": {
+      "squeeze_dots_required": 5,
+      "atr_period": 4,
+      "min_volume": 0
+    },
+    "stacked_emas": {},
+    "multi_timeframes": {},
+    "scanner_configs": {},
+    "risk_management": {
+      "stop_loss_pct": 0.04
+    }
+  },
+  "examples": [
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "TTM",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "ATR",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    },
+    {
+      "ticker": "RSI",
+      "context": "Mentioned in transcript"
+    }
+  ],
+  "performance_metrics": [],
+  "playlist_insights": {}
+}

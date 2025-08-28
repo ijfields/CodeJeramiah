@@ -1,0 +1,20 @@
+# Dr. B Playlist Addition Template
+
+## Add your playlist URLs here:
+
+# Method 1: Single playlist
+PLAYLIST_URL="https://www.youtube.com/watch?v=4nuk14X9PxE&list=PLZ4Dt2t2aBMdH6DSu_5_GyKaat7eNGmf3"
+PLAYLIST_NAME="Dr. B Trading Strategy Collection"
+PLAYLIST_DESCRIPTION="Collection of Dr. B's trading strategies and methodologies"
+
+# Method 2: Multiple playlists (one per line)
+PLAYLISTS_TO_ADD=(
+    "https://www.youtube.com/playlist?list=PLAYLIST_ID_1"
+    "https://www.youtube.com/playlist?list=PLAYLIST_ID_2"
+    "https://www.youtube.com/playlist?list=PLAYLIST_ID_3"
+)
+
+## Instructions:
+# 1. Replace the URLs above with your actual playlist URLs
+# 2. Run: python tools/add_playlists.py
+# 3. Check: examples/dr b/enhanced_list.csv

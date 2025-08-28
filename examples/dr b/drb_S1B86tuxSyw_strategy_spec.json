@@ -1,0 +1,61 @@
+{
+  "name": "Dr B TTM Squeeze: How to Scan for Squeezes Scripts Included",
+  "slug": "drb_S1B86tuxSyw_strategy",
+  "description": "Strategy based on Dr. B video: TTM Squeeze: How to Scan for Squeezes Scripts Included",
+  "strategy_description": "TTM Squeeze strategy extracted from Dr. B video analysis",
+  "parameters": {
+    "timeframe": "1d",
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "indicators": [
+      "volume",
+      "squeeze",
+      "atr"
+    ],
+    "entry_conditions": [
+      "squeeze_release",
+      "crossover"
+    ],
+    "exit_conditions": [],
+    "min_volume": 5,
+    "methodology_type": "TTM_Squeeze"
+  },
+  "entry_conditions": "TTM Squeeze release with momentum confirmation",
+  "exit_conditions": "Profit target or stop loss based on ATR",
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2024-12-31",
+    "initial_cash": 100000,
+    "commission": 0.001
+  },
+  "generated_from": "Dr B Video Transcript",
+  "generated_at": "2025-08-28T05:56:10.601359",
+  "video_id": "S1B86tuxSyw",
+  "video_name": "TTM Squeeze: How to Scan for Squeezes Scripts Included",
+  "scanner_config": {
+    "indicators": [
+      "volume",
+      "squeeze",
+      "atr"
+    ],
+    "timeframe": "1d",
+    "filters": {
+      "min_volume": 5,
+      "min_price": 51.0
+    },
+    "entry_conditions": [
+      "squeeze_release",
+      "crossover"
+    ],
+    "exit_conditions": [],
+    "universe": [
+      "AAPL",
+      "BAC"
+    ],
+    "risk_management": {},
+    "scanner_settings": {
+      "use_scanner": true
+    },
+    "source": "youtube_transcript"
+  }
+}

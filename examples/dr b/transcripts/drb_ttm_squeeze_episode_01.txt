@@ -1,0 +1,25 @@
+
+Welcome to another episode of Dr. B's trading strategies. Today we're going to be looking at the TTM Squeeze setup.
+
+The TTM Squeeze is a powerful indicator that helps us identify periods of low volatility followed by potential breakouts. 
+
+Here's how we set up our scanner:
+
+First, we need to look for the 5-dot squeeze pattern. This means we want to see at least 5 consecutive dots on the TTM Squeeze indicator.
+
+Next, we use Bollinger Bands and Keltner Channels. When the Bollinger Bands are inside the Keltner Channels, that's our squeeze condition.
+
+For volume confirmation, we want to see at least 500k in volume. This ensures we have enough liquidity.
+
+Our ATR filter should be set to 14 periods. This helps us filter out low volatility setups.
+
+For entry signals, we look for the squeeze release - when the Bollinger Bands break outside the Keltner Channels.
+
+We also use RSI for momentum confirmation. We want to see RSI above 50 for bullish setups.
+
+For risk management, we use a 2% stop loss and aim for a 4% profit target.
+
+Remember to always use proper position sizing and never risk more than 2% of your account on any single trade.
+
+This is Dr. B signing off. Happy trading!
+        

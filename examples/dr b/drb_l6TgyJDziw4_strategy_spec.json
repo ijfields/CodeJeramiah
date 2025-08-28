@@ -1,0 +1,57 @@
+{
+  "name": "Dr B TTM Squeeze: How I Make 1k a Day Trading the 1H Time Frame",
+  "slug": "drb_l6TgyJDziw4_strategy",
+  "description": "Strategy based on Dr. B video: TTM Squeeze: How I Make 1k a Day Trading the 1H Time Frame",
+  "strategy_description": "TTM Squeeze strategy extracted from Dr. B video analysis",
+  "parameters": {
+    "timeframe": "15m",
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "indicators": [
+      "squeeze"
+    ],
+    "entry_conditions": [
+      "squeeze_release"
+    ],
+    "exit_conditions": [
+      "stop_loss"
+    ],
+    "min_volume": 1000000,
+    "methodology_type": "TTM_Squeeze"
+  },
+  "entry_conditions": "TTM Squeeze release with momentum confirmation",
+  "exit_conditions": "Profit target or stop loss based on ATR",
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2024-12-31",
+    "initial_cash": 100000,
+    "commission": 0.001
+  },
+  "generated_from": "Dr B Video Transcript",
+  "generated_at": "2025-08-28T06:01:52.306933",
+  "video_id": "l6TgyJDziw4",
+  "video_name": "TTM Squeeze: How I Make 1k a Day Trading the 1H Time Frame",
+  "scanner_config": {
+    "indicators": [
+      "squeeze"
+    ],
+    "timeframe": "15m",
+    "filters": {
+      "min_price": 1.0
+    },
+    "entry_conditions": [
+      "squeeze_release"
+    ],
+    "exit_conditions": [
+      "stop_loss"
+    ],
+    "universe": [
+      "BAC",
+      "AAPL",
+      "TSLA"
+    ],
+    "risk_management": {},
+    "scanner_settings": {},
+    "source": "youtube_transcript"
+  }
+}
