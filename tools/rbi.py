@@ -12,7 +12,7 @@ from rich import print as rprint
 
 # Local imports
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from agents import researcher, architect, coder_lumibot, evaluator, fixer, deployer  # type: ignore
+from agents import researcher, architect, coder_lumibot, evaluator, fixer, deployer, error_fixer  # type: ignore
 
 
 @dataclass
@@ -45,15 +45,40 @@ def ensure_strategy_stub(slug: str) -> Path:
     target = strat_dir / "lumibot_strategy.py"
     if not target.exists():
         class_name = to_class_name(slug)
-        coder_lumibot.generate_strategy_file(target, class_name)
-        rprint(f"[cyan]Created strategy stub:[/cyan] {target}")
+        
+        # Try to read strategy description for enhanced generation
+        description_file = strat_dir / "strategy_description.txt"
+        spec_file = strat_dir / "strategy_spec.json"
+        strategy_description = None
+        
+        if description_file.exists():
+            try:
+                with open(description_file, 'r', encoding='utf-8') as f:
+                    strategy_description = f.read()
+            except:
+                pass
+        
+        # Generate enhanced or stub strategy
+        enhanced = coder_lumibot.generate_strategy_file(
+            target, class_name, strategy_description, str(spec_file) if spec_file.exists() else None
+        )
+        if enhanced:
+            rprint(f"[green]Created enhanced Lumibot strategy:[/green] {target}")
+        else:
+            rprint(f"[cyan]Created strategy stub:[/cyan] {target}")
+    else:
+        rprint(f"[yellow]Strategy file already exists:[/yellow] {target}")
     return target
 
 
 def run_backtest(spec_path: Path, demo: bool, symbol: str | None) -> Path | None:
+    # Use the enhanced runner with Lumibot backtesting
     cmd = [sys.executable, "agents/runner.py", "--spec", str(spec_path)]
     if demo:
         cmd.append("--demo")
+    else:
+        # Use Lumibot backtesting by default for production runs
+        cmd.append("--lumibot")
     if symbol:
         cmd += ["--symbol", symbol]
     rprint(f"[magenta]Running:[/magenta] {' '.join(cmd)}")
@@ -93,6 +118,17 @@ def rbi_flow(slug: str, demo: bool, symbol: str | None, topic: str | None) -> RB
 
     # Coder (ensure strategy stub)
     ensure_strategy_stub(slug)
+    
+    # Auto-fix any errors in the strategy
+    print("Checking for strategy errors...")
+    fixer_instance = error_fixer.ErrorFixer()
+    try:
+        if fixer_instance.auto_fix_strategy(slug, max_iterations=2):
+            rprint(f"[green]Strategy {slug} verified/fixed successfully[/green]")
+        else:
+            rprint(f"[yellow]Warning: Could not fully fix strategy {slug}, continuing anyway[/yellow]")
+    except Exception as e:
+        rprint(f"[yellow]Error fixer failed: {e}, continuing anyway[/yellow]")
 
     # Backtest
     run_dir = run_backtest(spec_path, demo=demo, symbol=symbol)
@@ -115,7 +151,11 @@ def rbi_flow(slug: str, demo: bool, symbol: str | None, topic: str | None) -> RB
         else:
             msg = deployer.deploy(slug, environment="demo")
             info["deploy"] = msg
-            rprint(f"[green]{msg}[/green]")
+            # Handle unicode encoding for Windows console
+            try:
+                rprint(f"[green]{msg}[/green]")
+            except UnicodeEncodeError:
+                print(msg.encode('ascii', 'replace').decode('ascii'))
 
     # Index runs (optional best-effort)
     try:
@@ -136,7 +176,11 @@ def main(argv: list[str] | None = None) -> int:
 
     res = rbi_flow(slug=args.slug, demo=args.demo, symbol=args.symbol, topic=args.topic)
     if res.run_dir:
-        rprint(f"[green]RBI completed[/green] slug=[bold]{res.slug}[/bold] run_dir=[bold]{res.run_dir}[/bold]")
+        # Handle unicode encoding for Windows console
+        try:
+            rprint(f"[green]RBI completed[/green] slug=[bold]{res.slug}[/bold] run_dir=[bold]{res.run_dir}[/bold]")
+        except UnicodeEncodeError:
+            print(f"RBI completed slug={res.slug} run_dir={res.run_dir}")
     else:
         rprint(f"[red]RBI failed before run completed[/red] slug=[bold]{res.slug}[/bold]")
     return 0 if (res.passed is None or res.passed is True) else 2

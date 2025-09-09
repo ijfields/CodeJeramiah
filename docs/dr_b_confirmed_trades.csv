@@ -1,0 +1,37 @@
+video_id,video_name,trade_date,ticker,entry_price,trade_type,strike_price,expiration_date,exit_price,profit_loss,notes,scan_date
+l6TgyJDziw4,1k Day 1H Trading,2021-02-22,TSLA,19.95,PUT,,2021-02-26,27.60,7.65,Tesla put trade from video,
+l6TgyJDziw4,1k Day 1H Trading,2021-02-22,JD,,,CALL/PUT,,,,"JD mentioned in video",
+l6TgyJDziw4,1k Day 1H Trading,2021-02-22,UBER,,,CALL/PUT,,,,"UBER mentioned in video",
+l6TgyJDziw4,1k Day 1H Trading,2021-02-22,LOW,,,CALL/PUT,,,,"LOW mentioned in video",
+l6TgyJDziw4,1k Day 1H Trading,2021-02-22,BYND,,,CALL/PUT,,,,"BYND mentioned in video",
+sbX2Li3SS6E,20k Profits Custom Scan,2021-07-21,THC,,,CALL,,,,21 dot squeeze - Fired L 4h - EMAs stacked positive,2021-07-21
+sbX2Li3SS6E,20k Profits Custom Scan,2021-07-21,IBB,,,CALL,,,,13 dot squeeze - EMAs stacked positive,2021-07-21
+sbX2Li3SS6E,20k Profits Custom Scan,2021-07-21,SQ,,,CALL,,,,8 dot squeeze - Fired L 2h,2021-07-21
+sbX2Li3SS6E,20k Profits Custom Scan,2021-07-21,TNDM,,,CALL,,,,6 dot squeeze - EMAs stacked positive,2021-07-21
+sbX2Li3SS6E,20k Profits Custom Scan,2021-07-21,TEAM,,,CALL,,,,7 dot squeeze - EMAs stacked positive,2021-07-21
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,AAPL,119.99,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,ADI,152.61,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,ADSK,268.43,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,AMZN,3055.29,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,BABA,226.15,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,BB,29.52,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,BOX,245.19,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,BZ,276.01,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,BRZU,87.52,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,CCC,42.05,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,CSIQ,48.67,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,CFXS,138.39,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,CNS,95.26,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,CRM,134.43,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,EDIT,40.50,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,EMR,91.14,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,FNV,100.56,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,GOOGL,2055.54,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,GOOGL,2046.47,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,IOVA,96.88,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,IRBT,116.56,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,JPM,151.42,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,KLAC,317.07,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,LRCX,572.56,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,MAXR,105.03,CALL/PUT,,,,,"From scan results screenshot",2021-03-31
+S1B86tuxSyw,TTM Squeeze Scanner,2021-03-31,MAR,148.23,CALL/PUT,,,,,"From scan results screenshot",2021-03-31

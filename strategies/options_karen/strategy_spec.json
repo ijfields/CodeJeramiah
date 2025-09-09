@@ -1,0 +1,25 @@
+{
+  "name": "Options Karen",
+  "slug": "options_karen",
+  "description": "AI-generated strategy",
+  "strategy_description": "**Eurodollar Options Combination Trading Strategy**\n\n**Objective:**\nTo profit from volatility and directional movements in the Eurodollar futures market by leveraging combination trades like straddles, strangles, ratio spreads, and vertical spreads.\n\n**1. Entry Conditions:**\n\n- **Straddles and Strangles:** Enter when implied volatility is lower than historical volatility, anticipating significant market movement or increased volatility. Use when the underlying price is near the midpoint of available strikes for strangles, or at-the-money for straddles.\n  \n- **Ratio Spreads:** Enter when expecting a slight directional move and moderate changes in volatility. This is suitable when the underlying asset price is closer to one strike but not expected to move significantly past it.\n\n- **Vertical Spreads:** Enter when expecting a definitive directional move in the underlying rate, either bullish (bull spread) or bearish (bear spread).\n\n**2. Exit Conditions:**\n\n- **Profit Target:** Set a profit target based on historical volatility patterns and expected market moves. Exit when the target is achieved.\n\n- **Time Decay Consideration:** If the strategy is initiated with a specific time decay profile (e.g., straddles with long expirations), monitor and exit positions as time decay accelerates near expiration.\n\n- **Volatility Reversal:** Exit if implied volatility spikes significantly beyond historical volatility or the anticipated market move takes place, and volatility starts to revert.\n\n**3. Risk Management Rules:**\n\n- **Stop Losses:** Implement a stop loss based on a percentage of the premium paid or a set percentage of the portfolio's total value, typically 2-3% per trade to limit losses.\n\n- **Position Sizing:** Use a risk-based position sizing method, ensuring no single trade exceeds a predefined risk threshold, such as 1-2% of total portfolio value.\n\n**4. Position Sizing Approach:**\n\n- Calculate the maximum acceptable loss per trade (e.g., 1% of total portfolio).\n- Determine the premium paid for each options combination and adjust the number of contracts to fit within this risk tolerance.\n\n**5. Market Conditions:**\n\n- **Volatility Conditions:** Best suited in environments where volatility is expected to increase or where volatility is low but expected to rise.\n  \n- **Interest Rate Trends:** Particularly effective when anticipating significant movements in LIBOR rates or when market sentiment suggests a shift in interest rate trends.\n\n**6. Key Parameters and Timeframes:**\n\n- **Expiry Selection:** Choose expirations that align with expected market events or economic announcements, typically 3-6 months out.\n- **Strike Selection:** For straddles and strangles, focus on at-the-money or slightly out-of-the-money options. For spreads, select strikes that align with expected price movements.\n\n**7. Expected Performance Characteristics:**\n\n- **Profitability:** Potential for high returns in volatile markets or when significant market movements occur.\n- **Drawdowns:** Controlled by strict adherence to stop-loss rules and position sizing.\n\n**8. Implementation Considerations:**\n\n- **Bid-Ask Spread:** Monitor spreads, particularly for large orders, to ensure cost efficiency.\n- **Execution:** Prefer executing combination orders as a single unit to minimize execution risk and possibly reduce transaction costs.\n- **Market Liquidity:** Ensure adequate market liquidity, especially for large orders, to minimize slippage.\n\nThis strategy is designed to leverage the unique characteristics of Eurodollar options, capitalizing on both volatility and directional plays while maintaining a disciplined approach to risk management and position sizing.",
+  "parameters": {
+    "timeframe": "1d",
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "indicators": [
+      "sma",
+      "rsi"
+    ]
+  },
+  "entry_conditions": "Based on extracted strategy",
+  "exit_conditions": "Stop loss and take profit",
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "initial_cash": 100000,
+    "commission": 0.001
+  },
+  "generated_from": "AI Strategy Generator",
+  "generated_at": "2025-08-15T00:25:06.721452"
+}

@@ -1,0 +1,44 @@
+### Comprehensive Zero DTE Options Trading Strategy
+
+#### Overview
+The strategy focuses on trading zero Days to Expiry (DTE) options by capitalizing on significant and explosive market moves using a combination of technical indicators and disciplined risk management. It seeks to benefit from sharp market movements by entering positions based on carefully selected technical indicators and trend analysis.
+
+#### Key Components
+
+1. **Indicators**:
+   - **Bollinger Band Squeeze**: Identify periods of low volatility and price compression when the Bollinger Bands squeeze inside the Keltner Channels. This signals a potential increase in volatility and a directional move.
+   - **Tick Indicator**: Analyze market breadth and sentiment. An upward zero cross suggests a bullish trend, whereas a downward zero cross indicates bearishness.
+   - **ATR (Average True Range) Trailing Stop**: Use the ATR as a volatility-based stop to stay in trades during trends and exit when volatility suggests a potential reversal or consolidation.
+
+2. **Entry Conditions**:
+   - Wait for Bollinger Band squeezes confirmed by the TTM Squeeze Indicator (visible as red dots).
+   - For a potential upward movement, the first green dot after a series of red dots suggests a breakout; for a downward movement, the reverse applies.
+   - Ensure the Tick Indicator supports the directional move (e.g., above zero for longs and below zero for shorts).
+
+3. **Exit Conditions**:
+   - Use ATR Trailing Stop to manage trades and lock in profits, exiting the trade when the close of a 5-minute candle breaks the ATR stop level.
+   - Exit immediately if the market momentum changes direction, indicated by the Tick Indicator reversing its trend.
+   
+4. **Risk Management**:
+   - Position Sizing: Allocate no more than 2% of your capital to any single trade.
+   - Implement a stop-loss at the ATR trailing stop level to limit potential losses, aligning with your predefined risk tolerance.
+   - Use dynamic position sizing based on volatility measures; tighter stops in high volatility conditions, broader in low volatility scenarios.
+
+5. **Market Conditions**:
+   - Best suited for high volatility environments or when significant market catalysts are present, leading to compressed ranges and subsequent volatility bursts.
+   - Liquid instruments like SPY, QQQ, or high-beta stocks which tend to have substantial intraday moves.
+
+6. **Timeframes**:
+   - Analyze the five-minute intraday charts for precision in entry and exit timing due to the short lifespan of zero DTE options.
+
+7. **Expected Performance Characteristics**:
+   - Rapid gains from precise entry and exits capturing swift market movements.
+   - High reward potential due to the leverage of options but comes with significant risk; hence, strict adherence to risk management is essential.
+
+#### Additional Considerations
+- **Continuous Testing and Adaptation**: Constantly backtest and paper trade your strategy to refine entry and exit signals.
+- **Emotional Discipline**: Follow the strategy rules strictly to mitigate emotive decision-making under volatile conditions.
+- **Learning and Adaptivity**: Continuously learn and adapt using real market feedback and training resources to enhance strategy efficacy.
+
+#### Conclusion
+This strategy aims to exploit the inherent volatility and time decay characteristics of zero DTE options by trading directionally. It combines a structured approach using technical indicators and disciplined risk management to manage both the opportunities and risks associated with trading extremely short-term options.

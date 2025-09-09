@@ -104,6 +104,51 @@
             "details": "1) Create algop/ package (src layout or top-level per current structure) with __init__.py and cli.py; if using src layout, configure packages in pyproject and move code under src/algop for imports.\n2) Typer setup: in cli.py define app = Typer(); add commands:\n- db init: loads .env, calls ops.db.apply_migrations() using ALGOP_DB_PATH.\n- runs list: optional filters --status, --phase; prints tabular output using rich.\n- runs add-demo: inserts a dummy run row for testing.\n3) Entry point: in pyproject [project.scripts], set algop = \"algop.cli:app\" for Typer integration.\n4) Ensure python-dotenv is loaded at startup to read .env.\n5) Add docs in README for usage examples: algop db init; algop runs list.\n6) Add tests in tests/test_cli.py using Typer’s CliRunner to verify commands exist and basic behaviors.",
             "status": "pending",
             "testStrategy": "Use CliRunner to invoke algop db init twice (idempotent), algop runs add-demo then algop runs list to see the row; verify filtering flags work; run within CI."
+          },
+          {
+            "id": 11,
+            "title": "Initialize Project Structure, Git, and Package Management",
+            "description": "Create the complete directory structure for the project, initialize a Git repository, and set up the package management using Poetry or uv with core dependencies.",
+            "dependencies": [],
+            "details": "Create all specified folders: /strategies, /runner, /evaluator, /adapters/{tradier,trade_locker}, /data_loaders, /dashboard, /coordinator, /ops, /.taskmaster. Run `git init`. Initialize the project with Poetry or uv, adding Python 3.11+, Ruff, Black, and Pytest as dependencies.",
+            "status": "pending",
+            "testStrategy": "Verify all directories exist. Check that `poetry install` or `uv sync` completes successfully."
+          },
+          {
+            "id": 12,
+            "title": "Define and Implement SQLite Schema Migration Script",
+            "description": "Create a Python script that programmatically initializes the `runs.db` file with the specified `runs` and `artifacts` tables, ensuring all columns, types, and constraints are correctly defined.",
+            "dependencies": [],
+            "details": "Create a script (e.g., `ops/init_db.py`) using the `sqlite3` module. The script must contain the `CREATE TABLE IF NOT EXISTS` statements for the `runs` and `artifacts` tables as per the task description. This ensures the script is idempotent.",
+            "status": "pending",
+            "testStrategy": "Manually run the script and inspect the `runs.db` schema using a SQLite browser to confirm tables and constraints are correct."
+          },
+          {
+            "id": 13,
+            "title": "Scaffold CLI with Typer and `db init` Command",
+            "description": "Set up the basic command-line interface using Typer, creating the root `algop` command and a subcommand `db init` to execute the database migration script.",
+            "dependencies": [],
+            "details": "Create a main CLI entry point (e.g., `algop/cli.py`). Use Typer to define the `algop` app. Add a `db` subcommand group containing an `init` command that imports and calls the function from the `init_db.py` script.",
+            "status": "pending",
+            "testStrategy": "Run `algop db init` from the command line and verify that it creates the `runs.db` file correctly or reports that tables already exist."
+          },
+          {
+            "id": 14,
+            "title": "Create Configuration and Seed Task Files",
+            "description": "Establish the project's environment configuration and seed the operational task management directories with placeholder files.",
+            "dependencies": [],
+            "details": "Create a `.env.example` file with the specified variables: `POLYGON_DATA_ROOT`, `TRADIER_API_KEY`, `TRADELOCKER_API_KEY`, `FEATURE_TRADIER_FUTURES=false`. Create a placeholder `ops/tasks.json` file and the `.taskmaster/tasks` folder.",
+            "status": "pending",
+            "testStrategy": "Confirm the existence and content of the `.env.example` and the seeded JSON/folder structure."
+          },
+          {
+            "id": 15,
+            "title": "Implement Initial Unit Tests and CI Lint/Format Checks",
+            "description": "Write a unit test to verify the database initialization logic and set up a basic CI workflow to enforce code quality with Ruff and Black.",
+            "dependencies": [],
+            "details": "Create a test file (e.g., `tests/test_db.py`). Write a Pytest function that calls the DB initialization logic and asserts that the `runs` and `artifacts` tables are created in a temporary database. Add a GitHub Actions workflow that runs `ruff check`, `black --check`, and `pytest` on push.",
+            "status": "pending",
+            "testStrategy": "The CI pipeline should pass successfully. The unit test should confirm table creation without errors."
           }
         ]
       },

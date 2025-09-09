@@ -29,7 +29,7 @@
     "commission": 0.001
   },
   "generated_from": "Dr B Video Transcript",
-  "generated_at": "2025-08-28T05:56:10.601359",
+  "generated_at": "2025-08-28T13:39:56.096263",
   "video_id": "S1B86tuxSyw",
   "video_name": "TTM Squeeze: How to Scan for Squeezes Scripts Included",
   "scanner_config": {
@@ -49,8 +49,8 @@
     ],
     "exit_conditions": [],
     "universe": [
-      "AAPL",
-      "BAC"
+      "BAC",
+      "AAPL"
     ],
     "risk_management": {},
     "scanner_settings": {

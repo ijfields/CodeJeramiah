@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "name": "TTM Squeeze Stock Scanner",
+  "slug": "ttm_squeeze_stock_scanner",
+  "description": "Multi-symbol TTM Squeeze scanner for stock/ETF trading",
+  "universe": ["SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "NVDA", "AMD", "INTC", "JPM", "BAC", "WFC", "JNJ", "PFE", "UNH", "XOM", "CVX", "COP", "HD", "LOW", "COST"],
+  "timeframe": "1h",
+  "entry": {
+    "signal_logic": [
+      "Bollinger Bands inside Keltner Channels (squeeze)",
+      "Bollinger Bands break outside Keltner Channels (release)",
+      "RSI > 50 for long, RSI < 50 for short"
+    ],
+    "enter_time": "09:45:00"
+  },
+  "legs": [],
+  "risk_exits": {
+    "stop_loss": "2% from entry",
+    "profit_target": "4% from entry (2:1 risk/reward)",
+    "time_exit": "4 hours maximum hold time"
+  },
+  "sizing": {
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "max_symbols": 5
+  },
+  "data": {
+    "source": "polygon",
+    "tz": "America/New_York"
+  },
+  "broker": {
+    "name": "tradier",
+    "account_type": "paper"
+  },
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "cash": 100000,
+    "fees": {
+      "percent_fee": 0.001
+    }
+  },
+  "outputs": ["settings.json", "tearsheet.csv", "tearsheet.html", "trades.csv", "trades.html", "stats.csv"],
+  "parameters": {
+    "bollinger_period": 20,
+    "bollinger_stddev": 2,
+    "keltner_period": 20,
+    "keltner_multiplier": 1.5,
+    "rsi_period": 14,
+    "rsi_threshold": 50,
+    "min_volume": 1000000,
+    "min_price": 10.0,
+    "max_price": 500.0
+  }
+}

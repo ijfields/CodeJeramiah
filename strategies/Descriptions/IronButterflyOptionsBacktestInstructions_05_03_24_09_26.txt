@@ -1,0 +1,58 @@
+Instructions for Coding the Iron Butterfly Options Trading Strategy Backtest:
+
+1. **Initial Setup:**
+    - Define the underlying asset or index for the Iron Butterfly strategy (e.g., SPX index).
+    - Define the options data requirements: 
+        - Historical data for at-the-money (ATM) calls and puts, and out-of-the-money (OTM) calls and puts.
+        - Ensure bid-ask spread, open interest, volume, and implied volatility are available for more accurate modeling.
+      
+2. **Entry Criteria:**
+    - Identify when the underlying asset is trading at a specified level, which will be where the ATM calls and puts are centered.
+    - Select the expiration period for the options (e.g., monthly, weekly).
+
+3. **Position Establishment:**
+    - Sell an ATM call and an ATM put with the same strike prices and expiration dates (short straddle).
+    - Buy an OTM call and an OTM put for protection. The strikes should be equidistant from the ATM strike:
+        - The OTM call should have a strike price a certain number of points above the ATM strike (e.g., +25 points).
+        - The OTM put should have a strike price the same number of points below the ATM strike (e.g., -25 points).
+    - Record the net credit received from establishing the position.
+    
+4. **Margin and Risk Assessment:**
+    - Calculate the initial margin required based on the broker's requirements or the maximum potential loss.
+    - Calculate the initial risk/reward ratio.
+
+5. **Monitoring and Management:**
+    - On a daily basis, evaluate the position's value based on the current market prices of the options involved.
+    - Consider any adjustments or exit strategies if predefined thresholds are hit (e.g., if the underlying moves towards one of the wings).
+
+6. **Exit Criteria:**
+    - Define the conditions for closing the position, such as:
+        - Reaching a specific profit target.
+        - Time decay leading up to expiration.
+        - Significant move of the underlying in either direction that threatens the maximum loss scenario.
+    - At expiration, evaluate the settlement values for each option leg:
+        - Any option in the money will necessitate paying out cash.
+        - Any option out of the money will expire worthless.
+    - Calculate the net profit or loss based on the initial credit and any payouts required.
+
+7. **Backtest Simulation:**
+    - Run the backtest over a significant historical period to gather enough data on the strategy's performance.
+    - Account for transaction costs, slippage, and liquidity issues in the simulation.
+
+8. **Metrics for Evaluation:**
+    - For each trade, record the profit or loss.
+    - Calculate overall metrics for the strategy, such as:
+        - Win rate.
+        - Average profit/loss per trade.
+        - Maximum drawdown.
+        - Risk/reward ratio.
+        - Profit factor (total profits / total losses).
+        
+9. **Performance Review:**
+    - After the backtest, review the performance to determine if the strategy meets the desired risk/reward profile.
+    - Look for patterns in winning and losing trades to refine entry and exit criteria.
+
+10. **Variations and Adjustments:**
+    - Test variations of the Iron Butterfly strategy, such as different strike distances or adjustments in response to market movement.
+
+These instructions should enable another AI to code a backtest for the Iron Butterfly options trading strategy, following standard practices for financial simulations.

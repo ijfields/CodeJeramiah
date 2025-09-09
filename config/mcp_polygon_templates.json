@@ -1,0 +1,163 @@
+{
+  "polygon_mcp_configurations": {
+    "development": {
+      "description": "Development configuration using uvx from GitHub",
+      "polygon-io": {
+        "command": "uvx",
+        "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@v0.4.0", "mcp_polygon"],
+        "env": {
+          "POLYGON_API_KEY": "${POLYGON_API_KEY}"
+        }
+      }
+    },
+    
+    "production": {
+      "description": "Production configuration using uvx from GitHub",
+      "polygon-io": {
+        "command": "uvx",
+        "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@v0.4.0", "mcp_polygon"],
+        "env": {
+          "POLYGON_API_KEY": "${POLYGON_API_KEY}"
+        }
+      }
+    },
+    
+    "backtesting": {
+      "description": "Backtesting configuration using uvx from GitHub",
+      "polygon-io": {
+        "command": "uvx",
+        "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@v0.4.0", "mcp_polygon"],
+        "env": {
+          "POLYGON_API_KEY": "${POLYGON_API_KEY}"
+        }
+      }
+    },
+    
+    "research": {
+      "description": "Research configuration using uvx from GitHub",
+      "polygon-io": {
+        "command": "uvx",
+        "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@v0.4.0", "mcp_polygon"],
+        "env": {
+          "POLYGON_API_KEY": "${POLYGON_API_KEY}"
+        }
+      }
+    }
+  },
+  
+  "installation_instructions": {
+    "step1": "Install UV (Astral's Python package installer)",
+    "command1": "pip install uv",
+    "note1": "UV is required to run the Polygon MCP server",
+    
+    "step2": "The MCP server will be automatically installed from GitHub when first used",
+    "note2": "No manual installation required - uvx handles it automatically",
+    
+    "step3": "Copy the desired configuration to your MCP config file",
+    "config_files": [
+      ".cursor/mcp.json",
+      ".windsurf/mcp.json",
+      "claude_desktop_config.json"
+    ],
+    
+    "step3": "Set your Polygon API key in environment variables",
+    "env_setup": "export POLYGON_API_KEY=your_api_key_here",
+    
+    "step4": "Restart your Claude client to load the new MCP server"
+  },
+  
+  "usage_examples": {
+    "basic_query": {
+      "description": "Get current stock price",
+      "query": "What's the current price of AAPL?",
+      "expected_tool": "get_last_trade"
+    },
+    
+    "historical_data": {
+      "description": "Get historical aggregates",
+      "query": "Get AAPL daily prices for the last 30 days",
+      "expected_tool": "get_aggs"
+    },
+    
+    "market_status": {
+      "description": "Check if markets are open",
+      "query": "Are the markets open right now?",
+      "expected_tool": "get_market_status"
+    },
+    
+    "news_analysis": {
+      "description": "Get recent news for a ticker",
+      "query": "What's the latest news about TSLA?",
+      "expected_tool": "list_ticker_news"
+    },
+    
+    "options_data": {
+      "description": "Get options chain information",
+      "query": "Show me the SPY options chain for next Friday",
+      "expected_tool": "get_options_chain"
+    }
+  },
+  
+  "troubleshooting": {
+    "common_issues": {
+      "server_not_starting": {
+        "problem": "MCP server fails to start",
+        "solutions": [
+          "Verify mcp-server-polygon is installed",
+          "Check POLYGON_API_KEY environment variable",
+          "Ensure Node.js is installed and accessible",
+          "Check MCP configuration syntax"
+        ]
+      },
+      
+      "api_key_errors": {
+        "problem": "API key authentication failures",
+        "solutions": [
+          "Verify API key is valid and active",
+          "Check API key permissions (stocks, options, etc.)",
+          "Ensure environment variable is properly set",
+          "Test API key with direct Polygon API call"
+        ]
+      },
+      
+      "rate_limiting": {
+        "problem": "Too many API requests",
+        "solutions": [
+          "Enable caching in configuration",
+          "Reduce query frequency",
+          "Upgrade Polygon subscription if needed",
+          "Implement request throttling"
+        ]
+      }
+    }
+  },
+  
+  "integration_patterns": {
+    "hybrid_approach": {
+      "description": "Use MCP for real-time, flat files for historical",
+      "benefits": [
+        "Cost-effective for large historical datasets",
+        "Real-time data for current market conditions",
+        "Automatic fallback between sources"
+      ]
+    },
+    
+    "validation_pattern": {
+      "description": "Cross-validate data between sources",
+      "benefits": [
+        "Data quality assurance",
+        "Detect API or processing issues",
+        "Confidence in trading decisions"
+      ]
+    },
+    
+    "caching_strategy": {
+      "description": "Cache frequently requested data",
+      "benefits": [
+        "Reduced API usage and costs",
+        "Improved response times",
+        "Better user experience"
+      ]
+    }
+  }
+}

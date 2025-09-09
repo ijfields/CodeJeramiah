@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "name": "TTM Squeeze Scanner - mock_video",
+  "slug": "ttm_squeeze_scanner_mock_video",
+  "description": "TTM Squeeze scanner generated from YouTube video mock_video",
+  "universe": [
+    "NVDA",
+    "QQQ",
+    "AAPL",
+    "TSLA",
+    "SPY",
+    "MSFT",
+    "IWM",
+    "GOOGL"
+  ],
+  "timeframe": "1d",
+  "entry": {
+    "signal_logic": [
+      "Bollinger Bands inside Keltner Channels (squeeze)",
+      "Bollinger Bands break outside Keltner Channels (release)",
+      "RSI momentum confirmation"
+    ],
+    "enter_time": "09:45:00"
+  },
+  "legs": [],
+  "risk_exits": {
+    "stop_loss": "2% from entry",
+    "profit_target": "4% from entry (2:1 risk/reward)",
+    "time_exit": "4 hours maximum hold time"
+  },
+  "sizing": {
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "max_symbols": 5
+  },
+  "data": {
+    "source": "polygon",
+    "tz": "America/New_York"
+  },
+  "broker": {
+    "name": "tradier",
+    "account_type": "paper"
+  },
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "cash": 100000,
+    "fees": {
+      "percent_fee": 0.001
+    }
+  },
+  "outputs": [
+    "settings.json",
+    "tearsheet.csv",
+    "tearsheet.html",
+    "trades.csv",
+    "trades.html",
+    "stats.csv"
+  ],
+  "parameters": {
+    "bollinger_period": 20,
+    "bollinger_stddev": 2,
+    "keltner_period": 20,
+    "keltner_multiplier": 1.5,
+    "rsi_period": 14,
+    "rsi_threshold": 50,
+    "min_volume": 1000000,
+    "min_price": 10.0,
+    "max_price": 500.0
+  },
+  "scanner_config": {
+    "indicators": [
+      "bollinger",
+      "keltner",
+      "rsi",
+      "volume",
+      "squeeze",
+      "momentum"
+    ],
+    "timeframe": "1d",
+    "filters": {
+      "min_volume": 10,
+      "min_price": 10.0
+    },
+    "entry_conditions": [
+      "squeeze_release",
+      "momentum"
+    ],
+    "exit_conditions": [
+      "stop_loss",
+      "profit_target",
+      "trailing_stop"
+    ],
+    "universe": [
+      "NVDA",
+      "QQQ",
+      "AAPL",
+      "TSLA",
+      "SPY",
+      "MSFT",
+      "IWM",
+      "GOOGL"
+    ],
+    "risk_management": {
+      "stop_loss_pct": 0.02
+    },
+    "scanner_settings": {
+      "rsi_period": 14,
+      "keltner_period": 20,
+      "use_scanner": true
+    },
+    "source": "youtube_transcript"
+  }
+}

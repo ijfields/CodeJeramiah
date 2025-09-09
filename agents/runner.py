@@ -5,7 +5,10 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+import subprocess
+import traceback
+import os
 
 from rich import print as rprint
 import pandas as pd
@@ -178,6 +181,181 @@ def run_demo_backtest(spec: Dict[str, Any], run_dir: Path, symbol_override: str 
     }
 
 
+def run_lumibot_backtest(spec: Dict[str, Any], run_dir: Path, symbol_override: str | None = None) -> Optional[Dict[str, Any]]:
+    """Run actual Lumibot backtest with error fixing and verification"""
+    
+    slug = spec.get("slug", "unknown")
+    strategy_file = Path("strategies") / slug / "lumibot_strategy.py"
+    
+    if not strategy_file.exists():
+        rprint(f"[red]Lumibot strategy file not found:[/red] {strategy_file}")
+        return None
+    
+    rprint(f"[cyan]Running Lumibot backtest for:[/cyan] {slug}")
+    
+    # Step 1: Auto-fix any errors in the strategy
+    try:
+        from agents.error_fixer import ErrorFixer
+        fixer = ErrorFixer()
+        
+        rprint("[yellow]Checking for strategy errors...[/yellow]")
+        if not fixer.auto_fix_strategy(slug, max_iterations=3):
+            rprint(f"[red]Failed to fix strategy errors for {slug}[/red]")
+            return None
+        
+        rprint(f"[green]Strategy {slug} verified/fixed successfully[/green]")
+    except Exception as e:
+        rprint(f"[yellow]Error fixer failed: {e}, continuing anyway[/yellow]")
+    
+    # Step 2: Run the actual Lumibot backtest
+    try:
+        # Set environment for backtesting, adding project root to PYTHONPATH
+        env = os.environ.copy()
+        env["IS_BACKTESTING"] = "true"
+        project_root = str(Path(__file__).resolve().parents[1])
+        env["PYTHONPATH"] = f"{project_root}{os.pathsep}{env.get('PYTHONPATH', '')}"
+        
+        # Run the strategy file directly
+        cmd = [sys.executable, str(strategy_file.resolve())]
+        rprint(f"[magenta]Executing:[/magenta] {' '.join(cmd)}")
+        
+        result = subprocess.run(
+            cmd,
+            env=env,
+            cwd=str(strategy_file.parent),
+            capture_output=True,
+            text=True,
+            timeout=300  # 5 minute timeout
+        )
+        
+        if result.returncode != 0:
+            rprint(f"[red]Lumibot backtest failed with exit code {result.returncode}[/red]")
+            rprint(f"[red]Error output:[/red] {result.stderr}")
+            return None
+        
+        rprint(f"[green]Lumibot backtest completed successfully[/green]")
+        if result.stdout:
+            rprint(f"[cyan]Output:[/cyan] {result.stdout}")
+        
+        # Step 3: Look for generated results
+        results = find_lumibot_results(run_dir)
+        if results:
+            rprint(f"[green]Backtest results found:[/green] {results}")
+            return results
+        else:
+            rprint(f"[yellow]No backtest results found in {run_dir}[/yellow]")
+            return None
+            
+    except subprocess.TimeoutExpired:
+        rprint(f"[red]Lumibot backtest timed out after 5 minutes[/red]")
+        return None
+    except Exception as e:
+        rprint(f"[red]Lumibot backtest failed:[/red] {e}")
+        rprint(f"[red]Traceback:[/red] {traceback.format_exc()}")
+        return None
+
+
+def find_lumibot_results(run_dir: Path) -> Optional[Dict[str, Any]]:
+    """Find and parse Lumibot backtest results"""
+    
+    # Look for common Lumibot output files
+    possible_files = [
+        run_dir / "backtest_results.json",
+        run_dir / "results.json", 
+        run_dir / "backtest_summary.json",
+        run_dir / "equity_curve.csv",
+        run_dir / "trades.csv",
+        run_dir / "stats.csv"
+    ]
+    
+    results = {}
+    
+    for file_path in possible_files:
+        if file_path.exists():
+            try:
+                if file_path.suffix == '.json':
+                    with open(file_path, 'r') as f:
+                        data = json.load(f)
+                        results[file_path.stem] = data
+                elif file_path.suffix == '.csv':
+                    df = pd.read_csv(file_path)
+                    results[file_path.stem] = df.to_dict('records')
+            except Exception as e:
+                rprint(f"[yellow]Could not parse {file_path}: {e}[/yellow]")
+    
+    # Try to extract key metrics
+    metrics = {}
+    
+    # Look for equity curve data
+    if 'equity_curve' in results:
+        try:
+            equity_data = results['equity_curve']
+            if isinstance(equity_data, list) and len(equity_data) > 0:
+                # Calculate metrics from equity curve
+                equity_values = [float(row.get('equity', 0)) for row in equity_data if 'equity' in row]
+                if equity_values:
+                    initial = equity_values[0]
+                    final = equity_values[-1]
+                    total_return = (final - initial) / initial if initial > 0 else 0
+                    metrics['total_return'] = total_return
+                    metrics['final_equity'] = final
+        except Exception as e:
+            rprint(f"[yellow]Could not calculate metrics from equity curve: {e}[/yellow]")
+    
+    # Look for trades data
+    if 'trades' in results:
+        try:
+            trades_data = results['trades']
+            if isinstance(trades_data, list):
+                metrics['total_trades'] = len(trades_data)
+                # Calculate win rate
+                profitable_trades = sum(1 for trade in trades_data if trade.get('pnl', 0) > 0)
+                metrics['win_rate'] = profitable_trades / len(trades_data) if trades_data else 0
+        except Exception as e:
+            rprint(f"[yellow]Could not calculate metrics from trades: {e}[/yellow]")
+    
+    # Look for stats data
+    if 'stats' in results:
+        try:
+            stats_data = results['stats']
+            if isinstance(stats_data, list) and len(stats_data) > 0:
+                stats = stats_data[0]
+                metrics.update({
+                    'sharpe': stats.get('sharpe', 0),
+                    'max_drawdown': stats.get('max_drawdown', 0),
+                    'win_rate': stats.get('win_rate', 0),
+                    'total_trades': stats.get('total_trades', 0)
+                })
+        except Exception as e:
+            rprint(f"[yellow]Could not parse stats: {e}[/yellow]")
+    
+    return metrics if metrics else None
+
+
+def save_backtest_results_to_database(spec: Dict[str, Any], results: Dict[str, Any], run_dir: Path) -> bool:
+    """Save backtest results to database with source tracking"""
+    
+    try:
+        from agents.architect import save_strategy_to_database
+        
+        # Add backtest results to spec
+        spec["latest_results"] = results
+        spec["results_path"] = str(run_dir)
+        spec["last_backtest_date"] = datetime.now().isoformat()
+        
+        # Save to database
+        success = save_strategy_to_database(spec, "strategies.db")
+        if success:
+            rprint(f"[green]Backtest results saved to database[/green]")
+        else:
+            rprint(f"[yellow]Failed to save backtest results to database[/yellow]")
+        
+        return success
+    except Exception as e:
+        rprint(f"[yellow]Database save failed: {e}[/yellow]")
+        return False
+
+
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run a backtest for a strategy spec")
     parser.add_argument(
@@ -189,6 +367,11 @@ def main(argv: List[str] | None = None) -> int:
         "--demo",
         action="store_true",
         help="Run a simple SMA crossover demo to produce real artifacts",
+    )
+    parser.add_argument(
+        "--lumibot",
+        action="store_true", 
+        help="Run actual Lumibot strategy backtest with error fixing",
     )
     parser.add_argument(
         "--symbol",
@@ -226,14 +409,35 @@ def main(argv: List[str] | None = None) -> int:
         "slug": slug,
         "run_id": run_id,
         "started_at": datetime.now().isoformat(),
+        "backtest_type": "lumibot" if args.lumibot else "demo" if args.demo else "placeholder",
     }
     write_json_file(run_dir / "settings.json", settings)
 
     # Create placeholders for expected artifacts
     create_output_placeholders(run_dir, outputs)
 
-    # Optionally run a simple demo backtest to produce real CSVs
-    if args.demo:
+    # Run the appropriate backtest
+    if args.lumibot:
+        # Run actual Lumibot backtest
+        results = run_lumibot_backtest(spec, run_dir, symbol_override=args.symbol)
+        if results:
+            # Save results to database with source tracking
+            save_backtest_results_to_database(spec, results, run_dir)
+            
+            # Evaluate against KPIs
+            try:
+                from agents.evaluator import evaluate, get_kpis
+                evaluation = evaluate(results, get_kpis("production"))
+                write_json_file(run_dir / "evaluation.json", evaluation)
+                rprint(f"[cyan]Lumibot backtest metrics:[/cyan] {results}")
+            except Exception as eval_exc:
+                rprint(f"[yellow]Evaluation skipped:[/yellow] {eval_exc}")
+        else:
+            rprint(f"[red]Lumibot backtest failed for {slug}[/red]")
+            return 1
+            
+    elif args.demo:
+        # Run demo backtest
         try:
             metrics = run_demo_backtest(spec, run_dir, symbol_override=args.symbol)
             # Evaluate against KPIs and persist
@@ -248,13 +452,20 @@ def main(argv: List[str] | None = None) -> int:
             rprint(f"[cyan]Demo backtest metrics:[/cyan] {metrics}")
         except Exception as exc:
             rprint(f"[red]Demo backtest failed:[/red] {exc}")
+    else:
+        rprint(f"[yellow]No backtest mode specified. Use --demo or --lumibot[/yellow]")
 
     rprint(
-        f"[green]Initialized run[/green] slug=[bold]{slug}[/bold] run_id=[bold]{run_id}[/bold] -> {run_dir}"
+        f"[green]Completed run[/green] slug=[bold]{slug}[/bold] run_id=[bold]{run_id}[/bold] -> {run_dir}"
     )
-    rprint(
-        "This is a minimal placeholder runner. Next steps: integrate Lumibot strategy execution and metrics."
-    )
+    
+    if args.lumibot:
+        rprint(f"[green]Lumibot backtest completed with error fixing and source tracking[/green]")
+    elif args.demo:
+        rprint(f"[green]Demo backtest completed[/green]")
+    else:
+        rprint(f"[yellow]Placeholder run created. Use --demo or --lumibot for actual backtesting[/yellow]")
+    
     return 0
 
 

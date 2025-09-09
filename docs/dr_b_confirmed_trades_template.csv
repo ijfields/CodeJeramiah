@@ -1,0 +1,4 @@
+video_id,video_name,trade_date,ticker,entry_price,trade_type,strike_price,expiration_date,exit_price,profit_loss,notes
+S1B86tuxSyw,TTM Squeeze Scanner,YYYY-MM-DD,TICKER,0.00,CALL/PUT,0.00,YYYY-MM-DD,0.00,0.00,Manual entry needed
+sbX2Li3SS6E,20k Profits Custom Scan,YYYY-MM-DD,TICKER,0.00,CALL/PUT,0.00,YYYY-MM-DD,0.00,0.00,Manual entry needed  
+l6TgyJDziw4,1k Day 1H Trading,YYYY-MM-DD,TICKER,0.00,CALL/PUT,0.00,YYYY-MM-DD,0.00,0.00,Manual entry needed

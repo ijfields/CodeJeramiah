@@ -1,0 +1,7 @@
+strategy,trade_date,video_id,video_name,tickers,status,error
+TTM_Squeeze_Options,2021-02-22,l6TgyJDziw4,1k Day 1H Trading,"TSLA,JD,UBER,LOW,BYND",failed,'dict' object has no attribute 'get_portfolio_stats'
+TOS_Squeeze_EMA,2021-02-22,l6TgyJDziw4,1k Day 1H Trading,"TSLA,JD,UBER,LOW,BYND",failed,'dict' object has no attribute 'get_portfolio_stats'
+TTM_Squeeze_Options,2021-03-31,S1B86tuxSyw,TTM Squeeze Scanner,"AAPL,ADI,ADSK,AMZN,BABA,BB,BOX,BZ,BRZU,CCC,CSIQ,CFXS,CNS,CRM,EDIT,EMR,FNV,GOOGL,IOVA,IRBT,JPM,KLAC,LRCX,MAXR,MAR",failed,'dict' object has no attribute 'get_portfolio_stats'
+TOS_Squeeze_EMA,2021-03-31,S1B86tuxSyw,TTM Squeeze Scanner,"AAPL,ADI,ADSK,AMZN,BABA,BB,BOX,BZ,BRZU,CCC,CSIQ,CFXS,CNS,CRM,EDIT,EMR,FNV,GOOGL,IOVA,IRBT,JPM,KLAC,LRCX,MAXR,MAR",failed,'dict' object has no attribute 'get_portfolio_stats'
+TTM_Squeeze_Options,2021-07-21,sbX2Li3SS6E,20k Profits Custom Scan,"THC,IBB,SQ,TNDM,TEAM",failed,'dict' object has no attribute 'get_portfolio_stats'
+TOS_Squeeze_EMA,2021-07-21,sbX2Li3SS6E,20k Profits Custom Scan,"THC,IBB,SQ,TNDM,TEAM",failed,'dict' object has no attribute 'get_portfolio_stats'

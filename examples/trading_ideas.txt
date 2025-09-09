@@ -1,0 +1,87 @@
+# Trading Strategy Ideas for AI15+RBI Pipeline
+
+# Text-based ideas (one per line)
+Create a mean reversion strategy using Bollinger Bands and RSI that buys oversold conditions and sells overbought conditions
+
+Develop a momentum strategy that uses MACD crossovers combined with volume confirmation for entry signals
+
+Build a pairs trading strategy that identifies cointegrated stocks and trades the spread when it deviates from historical norms
+
+Design a breakout strategy using Donchian channels that enters positions when price breaks above/below recent highs/lows
+
+Create a market regime detection strategy that switches between trend-following and mean reversion based on VIX levels
+
+# PDF examples (replace with actual paths)
+# /path/to/research_paper.pdf
+# https://example.com/trading_research.pdf
+# https://smallake.kr/wp-content/uploads/2014/12/carteajaimungalriccihft_wbs.pdf
+https://www.eurexchange.com/resource/blob/69642/6bbb6205e6651101288c2a0bfc668c45/data/high-frequency-trading_en.pdf
+c:\data\Karen\KNUBIA\options_strats.pdf
+
+# YouTube examples (replace with actual video IDs)
+# https://www.youtube.com/watch?v=EXAMPLE_VIDEO_ID
+# https://youtu.be/ANOTHER_EXAMPLE_ID
+ https://youtu.be/Z4a5wkLfqlU?si=EDqAFNKTaWsR0VgW 
+ https://www.youtube.com/watch?v=l6TgyJDziw4
+ https://www.youtube.com/watch?v=BFM5couZWoE
+ https://www.youtube.com/watch?v=wqC-Q6E3Wfs
+ https://youtu.be/e7YdAl7uFsg?si=WQZu3GxKIK9CEqpI
+ https://youtu.be/Wyi8CTzgiS8?si=FbyToQM_qdwq9rMI
+ https://youtu.be/vJmHuj3VsRY?si=sk8aOY0aVfAAmBfp
+ https://www.youtube.com/watch?v=0t0tdgmh60U
+ https://www.youtube.com/watch?v=ut-rUiYkJRE
+
+# moondev 
+ https://www.youtube.com/watch?v=JFY6vL1S8Lo&t=46s
+
+ # small cap the kelly rule 
+ https://www.youtube.com/watch?v=T3sCLOvsdus
+ 
+
+ # mk university
+ https://www.youtube.com/watch?v=KUey1JyOywg
+ 
+ ttm squeeze 1 hour
+
+# multiple strategies
+ https://www.youtube.com/watch?v=MwsxXa0jA9g
+
+
+# futre orb 
+https://www.youtube.com/watch?v=66yFnNfX8zM
+
+
+# 15 min orb 
+https://www.youtube.com/watch?v=7teij9jI7mg
+
+# dr b ttm
+https://www.youtube.com/watch?v=S1B86tuxSyw #scanner
+
+# spx odte risk free forest
+https://youtu.be/jLKG5ozYKrI?si=ujI6o_ZCN_felos7
+
+# zero day mark
+https://youtu.be/-kLqp_4JLmU?si=46joFXj4fh9ZQgfl
+
+#Smb small acount (leaps)
+https://www.youtube.com/watch?v=hsPmj_6nl5E&t=84s
+
+
+# 3 100 trades
+https://www.youtube.com/watch?v=68aqHoMRShs
+
+#PDT Hack spx
+https://www.youtube.com/watch?v=zH2RI0dmwSk
+
+# deep in the money spread
+https://www.youtube.com/watch?v=tnfg2D9-W2c
+
+# cheap vertical spreads
+https://www.youtube.com/watch?v=QbAMls0kZYg
+
+
+# sell credit spreads on spy 4/22/25
+https://www.youtube.com/watch?v=qpHxjBYeWAM
+
+# Spy monitor spx /es
+https://www.youtube.com/watch?v=Cw4ya0UnCuI&t=3s

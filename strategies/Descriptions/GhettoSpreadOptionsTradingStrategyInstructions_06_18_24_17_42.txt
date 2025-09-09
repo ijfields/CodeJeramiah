@@ -1,0 +1,49 @@
+Trading Strategy Instructions for "Ghetto Spread" in Options Trading:
+
+1. Strategy Overview:
+    - The strategy involves entering a debit spread with the potential for immediate profit which is termed a "ghetto spread."
+    - This is accomplished by initially purchasing a call (or put) option and later selling another call (or put) option at a different strike price.
+
+2. Instrument Selection:
+    - Choose stocks with liquid options markets (e.g., AMD as per the provided example).
+
+3. Account Settings:
+    - Ensure that the trading account is enabled for options trading.
+
+4. Entry Criteria:
+    - Identify a bullish scenario for entering a "ghetto spread." This may involve technical analysis, fundamental analysis, or other stock selection methods.
+    - Buy an at-the-money or slightly out-of-the-money call option with a delta around 0.20 to 0.30 to start the ghetto spread.
+    - Monitor the stock price after purchasing the call option.
+
+5. Conversion to Ghetto Spread:
+    - Once the underlying stock price has increased to a predetermined level (e.g., when the stock has risen by a certain percentage or the option's value has increased by a predetermined amount), sell an out-of-the-money call option with a strike price higher than the initial call option.
+
+6. Option Selection for Ghetto Spread:
+    - Set the strike price and expiration date for both the bought and sold call options. An example could be a $1 difference between strike prices and the same expiration date for both.
+    - The expiration date should provide enough time for the strategy to work but not so long that time decay (theta) significantly diminishes the option values.
+
+7. Profit Calculation and Targets:
+    - Calculate the maximum profit for the call spread by subtracting the strike prices, multiplying by 100 (per option contract), and then subtracting the net debit (initially paid minus amount received from selling the second call).
+    - Target profits should be set at a pre-determined level based on the maximum profit calculation.
+
+8. Risk Management:
+    - Establish the maximum loss as the initial net debit paid to enter the ghetto spread.
+    - Determine a stop-loss level if the underlying stock price moves against the position.
+
+9. Timing:
+    - Define specific criteria for closing the positions, such as reaching the target profit level, approaching expiration, or a stop-loss event.
+    - Monitor Greeks, mainly delta and theta, to assess how price movements and time decay affect the spread.
+
+10. Backtest Parameters:
+    - Backtest the strategy over various market conditions and time frames to understand its performance.
+    - Record metrics such as win rate, average profit/loss, maximum drawdown, and the Sharpe ratio.
+
+11. Additional Considerations:
+    - The backtest should account for brokerage fees, slippage, and the bid-ask spread.
+    - Include logic to ensure that the ghetto spread is entered only when the premium received from the second call option surpasses the cost of the first, resulting in an initial credit or zero cost.
+
+12. Data Requirements for Backtest:
+    - Historical options pricing data, including premiums, open interest, and implied volatility.
+    - Historical stock pricing data.
+
+Please note: The ai tasked with coding the backtest should incorporate the above instructions to develop a robust backtesting model that reflects the described strategy. Trading options carries significant risk and should be done with caution. The ai should also test for sensitivity and optimize the strategy parameters to maximize potential returns and minimize risks.

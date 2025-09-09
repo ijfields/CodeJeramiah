@@ -1,0 +1,27 @@
+{
+  "name": "Ttm Squeeze 1H",
+  "slug": "ttm_squeeze_1h",
+  "description": "AI-generated strategy",
+  "strategy_description": "**TTM Squeeze Trading Strategy for 1-Hour Timeframe**\n\n**Objective:**\nThis strategy aims to capture explosive market moves by identifying periods of low volatility (squeeze) and entering trades when the volatility expands.\n\n**Indicators Used:**\n1. Bollinger Bands (BB): Default setting (20-period SMA, 2 standard deviations)\n2. Keltner Channels (KC): Default setting (20-period EMA, 1.5 ATR)\n3. Momentum Indicator: 14-period RSI\n\n**Entry Conditions:**\n- **Squeeze Detection:** A squeeze is identified when the Bollinger Bands are inside the Keltner Channels. This indicates low volatility.\n- **Squeeze Release:** A squeeze release occurs when the Bollinger Bands move outside the Keltner Channels.\n- **Momentum Confirmation:**\n  - For a Long Entry:\n    - The 14-period RSI crosses above 50.\n  - For a Short Entry:\n    - The 14-period RSI crosses below 50.\n\n**Exit Conditions:**\n- **Profit Target:** Set a profit target at 2x the initial risk (distance between entry and stop-loss level).\n- **Stop Loss:** Place a stop loss just below the recent support level for long positions, and just above the recent resistance level for short positions.\n- **Time-based Exit:** If neither the stop loss nor the profit target is hit within 4 candles (4 hours), exit the trade at the current market price.\n\n**Risk Management Rules:**\n1. **Stop Loss Placement:** As described in the exit conditions, based on recent support/resistance.\n2. **Position Sizing:** Risk no more than 1-2% of trading capital per trade. Calculate position size using the formula:\n   \\[\n   \\text{Position Size} = \\frac{\\text{Account Risk ($)}}{\\text{Entry Price - Stop Loss Price}}\n   \\]\n\n**Market Conditions Where it Works Best:**\n- Trending markets or markets transitioning from consolidation to trend are ideal.\n- Avoid using this strategy in highly choppy, non-trending markets.\n\n**Key Parameters and Timeframes:**\n- Bollinger Bands: 20-period SMA, 2 standard deviations\n- Keltner Channels: 20-period EMA, 1.5 ATR\n- RSI: 14-period\n- Timeframe: 1-hour\n\n**Expected Performance Characteristics:**\n- This strategy is expected to perform well during periods of transition from low to high volatility.\n- Expect higher win rates when markets are trending.\n- There will be false signals in sideways markets, which should be minimized with RSI confirmation.\n\n**Implementation Considerations:**\n- **Backtesting:** Thoroughly backtest the strategy on historical data to understand its performance across different market conditions.\n- **Brokerage Platform:** Ensure your trading platform supports these indicators and allows for automated alerts or entries based on the squeeze condition.\n- **Slippage and Execution:** Be mindful of slippage, especially during periods of high volatility, which may affect entry and exit prices.\n\nThis TTM Squeeze strategy is tailored for traders looking to capitalize on volatility expansions and should be integrated with a disciplined approach towards risk management and trade execution.",
+  "parameters": {
+    "timeframe": "1d",
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "indicators": [
+      "sma",
+      "rsi"
+    ]
+  },
+  "entry_conditions": "Based on extracted strategy",
+  "exit_conditions": "Stop loss and take profit",
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2023-02-01",
+    "cash": 100000,
+    "fees": {
+      "percent_fee": 0.001
+    }
+  },
+  "generated_from": "AI Strategy Generator",
+  "generated_at": "2025-08-15T00:28:31.631005"
+}

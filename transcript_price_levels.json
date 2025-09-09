@@ -1,0 +1,32 @@
+[
+  {
+    "price": 533.57,
+    "price_str": "533.57",
+    "context": "e green and red candle are next to each other so at this specific point in time it was at this area 533 57 but example let's say it was this time over here right so 10 10 or so this is the new major Supply",
+    "pattern": "\\b(5[0-9]{2})\\s+([0-9]{1,2})\\b"
+  },
+  {
+    "price": 542.4,
+    "price_str": "542.40",
+    "context": "was a really (26:33) really really great trade takeprofit one by the way it's identified from this 54240 area drew the line over over here and then you draw it over and then that's basically that takeprof",
+    "pattern": "\\b(5[0-9]{4})\\b"
+  },
+  {
+    "price": 544.11,
+    "price_str": "544.11",
+    "context": "andles basically next to each other and then that's basically our take profit in this scenario it's 54411 whoops 11 over here we have this line and draw it all the way over and once we do that it mirrors i",
+    "pattern": "\\b(5[0-9]{4})\\b"
+  },
+  {
+    "price": 544.65,
+    "price_str": "544.65",
+    "context": "point of the day where two cands agree is exactly where the spot is so we draw this little line at 54465 and 10 cents down as well so we (02:40) can cover both this little Zone here for this little candle",
+    "pattern": "\\b(5[0-9]{4})\\b"
+  },
+  {
+    "price": 547.26,
+    "price_str": "547.26",
+    "context": "d so it's visually going up and then boom would went up to a nice spot where this takeprofit was at 54726 which is the only next closest Zone from over here right our entry is down here five minute charts",
+    "pattern": "\\b(5[0-9]{4})\\b"
+  }
+]

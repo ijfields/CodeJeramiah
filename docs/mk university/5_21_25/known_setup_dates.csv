@@ -1,0 +1,41 @@
+chart_name,date,filename,grade,description
+chart_2_1,2024-07-19,chart_2_1.png,A+,A+ setup - Major Zone + ZRCE + Sideways + Small RC + Same Day TP (PUT variant, levels 544.65/544.11/543.85)
+chart_3_1,2024-07-03,chart_3_1.png,A+,A+ setup - Perfect example of high quality trade (Supply 544.65, TP1 544.11, TP2 543.85)
+chart_3_2,2024-07-19,chart_3_2.png,B+,B+ setup - Missing small RC candles (PUT levels 544.65/544.11)
+chart_4_1,2024-07-24,chart_4_1.png,C+,"C+ setup - Uptrending day, causes FOMO (level 533.57)"
+chart_4_2,2024-07-19,chart_4_2.png,A+,"A+ setup - Quiz answer, helps avoid messy plays (CALL TP 547.26)"
+chart_4_3,2024-09-06,chart_4_3.png,D+,"D+ setup - Too risky, far from stop loss (level 544.65)"
+chart_5_1,2024-TBD,chart_5_1.png,F+,"F+ setup - Chasing downtrend, no major zone (no specific levels)"
+chart_5_2,2024-TBD,chart_5_2.png,S+,"S+ setup - Satisfactory day, no trade taken (no specific levels)"
+chart_5_3,2024-07-24,chart_5_3.png,C+,"C+ setup - Grading example, meets 3 criteria (level 533.57)"
+chart_5_4,2024-07-24,chart_5_4.png,D+,"D+ setup - Grading example, meets 2 criteria (level 533.57)"
+chart_6_1,2024-07-19,chart_6_1.png,B+,B+ setup - Don't let wins trick you (CALL TP 547.26)
+chart_6_2,2024-09-06,chart_6_2.png,B+,B+ setup - Example of B+ trade that fails (level 544.65)
+chart_7_1,2024-03-20,chart_7_1.png,Unknown,Chart example
+chart_7_2,2024-03-20,chart_7_2.png,Unknown,Chart example
+chart_7_3,2024-03-20,chart_7_3.png,Unknown,Chart example
+chart_7_4,2024-03-20,chart_7_4.png,Unknown,Chart example
+chart_8_1,2024-03-21,chart_8_1.png,Unknown,Chart example
+chart_8_2,2024-03-21,chart_8_2.png,Unknown,Chart example
+chart_8_3,2024-03-21,chart_8_3.png,Unknown,Chart example
+chart_8_4,2024-03-21,chart_8_4.png,Unknown,Chart example
+chart_8_5,2024-03-21,chart_8_5.png,Unknown,Chart example
+chart_9_1,2024-03-22,chart_9_1.png,Unknown,Chart example
+chart_9_2,2024-03-22,chart_9_2.png,Unknown,Chart example
+chart_9_3,2024-03-22,chart_9_3.png,Unknown,Chart example
+chart_10_1,2024-03-25,chart_10_1.png,Unknown,Chart example
+chart_10_2,2024-03-25,chart_10_2.png,Unknown,Chart example
+chart_10_3,2024-03-25,chart_10_3.png,Unknown,Chart example
+chart_11_1,2024-03-26,chart_11_1.png,Unknown,Chart example
+chart_11_2,2024-03-26,chart_11_2.png,Unknown,Chart example
+chart_11_3,2024-03-26,chart_11_3.png,Unknown,Chart example
+chart_11_4,2024-03-26,chart_11_4.png,Unknown,Chart example
+chart_12_1,2024-03-27,chart_12_1.png,Unknown,Chart example
+chart_12_2,2024-03-27,chart_12_2.png,Unknown,Chart example
+chart_12_3,2024-03-27,chart_12_3.png,Unknown,Chart example
+chart_12_4,2024-03-27,chart_12_4.png,Unknown,Chart example
+chart_13_1,2024-03-28,chart_13_1.png,Unknown,Chart example
+chart_13_2,2024-03-28,chart_13_2.png,Unknown,Chart example
+chart_13_3,2024-03-28,chart_13_3.png,Unknown,Chart example
+chart_13_4,2024-03-28,chart_13_4.png,Unknown,Chart example
+chart_13_5,2024-03-28,chart_13_5.png,Unknown,Chart example

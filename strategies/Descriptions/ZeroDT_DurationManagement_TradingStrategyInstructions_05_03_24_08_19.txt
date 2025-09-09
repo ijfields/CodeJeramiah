@@ -1,0 +1,46 @@
+Trading Strategy Instructions for Backtesting:
+
+1. **Objective:**
+   - Develop a backtesting strategy to evaluate the performance of Zero Days to Expiration (Zero-DT) options trading, focusing on managing the trades by duration.
+
+2. **Underlying Asset:**
+   - Use S&P 500 index options (SPX) for the strategy.
+
+3. **Trade Setup:**
+   - At the beginning of the trading day, either sell a 30-wide Iron Fly or buy a 30-wide Butterfly. An Iron Fly involves selling an at-the-money straddle and buying out-of-the-money call and put for protection. A Butterfly involves buying an at-the-money call (or put), selling two out-of-the-money calls (or puts), and buying a further out-of-the-money call (or put) for protection.
+   - The assumption is that the options are zero days to expiration and that all the trades are entered at the mid-price.
+
+4. **Duration Management:**
+   - Examine the results of re-centering (adjusting) the position every 30, 60, 90, or 120 minutes.
+
+5. **Trade Execution:**
+   - For re-centering, adjust the strikes of the Iron Fly or Butterfly to be at-the-money based on the current SPX index level at the specified re-centering times.
+   - If the market has not moved significantly, skip the re-centering to avoid unnecessary slippage.
+
+6. **Trade Management:**
+   - Set thresholds for managing winners more aggressively. Consider taking profits or adjusting positions if a certain percentage of the maximum potential profit is achieved within the re-centering window.
+   - For losing trades, consider cutting losses if the loss exceeds a predefined amount or percentage of the trade value.
+
+7. **Exit Strategy:**
+   - If the position has not hit any profit or loss thresholds, hold the position until expiration (end of the trading day).
+
+8. **Metrics to Track:**
+   - Win rate percentage: Track the percentage of trades that are winners for each re-centering frequency.
+   - Average P&L per trade: Calculate the average profit or loss per trade for each re-centering frequency.
+   - Conditional Value at Risk (CVaR): Measure the worst-case expected loss under normal market conditions, over a specified time horizon at a given confidence interval for each re-centering frequency.
+   - Compare the P&L for re-centered trades versus unmanaged trades held through expiration.
+
+9. **Data Collection:**
+   - Use intraday SPX data collected at 10-minute intervals for a period of at least 57 trading days to have a statistically significant sample size.
+   - Record the SPX level, option mid-prices, and implied volatility at the time of each trade entry, re-centering, and expiration.
+
+10. **Backtesting Environment Setup:**
+    - Assume a frictionless market where orders fill at mid-price with no slippage. However, in the analysis phase, consider the impact of potential slippage and transaction costs on the strategy performance.
+    - Include the option to factor in varying degrees of slippage and transaction costs to assess the strategy's robustness under different market conditions.
+
+11. **Report Generation:**
+    - Summarize the strategy performance, highlighting the differences in results based on the frequency of re-centering.
+    - Include tables and graphs to show the win rate, average P&L, and CVaR for each duration management interval.
+    - Discuss the trade-offs between frequency of trade adjustments and the costs associated with slippage and commissions.
+
+This detailed strategy description provides the groundwork for the other AI to construct a comprehensive backtest and evaluate the efficacy of managing Zero-DT options based on duration.

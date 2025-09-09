@@ -1,0 +1,55 @@
+### Momentum Trading Strategy using RSI and Moving Averages
+
+#### Overview
+This trading strategy combines the Relative Strength Index (RSI) and Moving Averages to capture momentum in the market. The goal is to identify periods where asset prices are likely to continue moving in their current direction and to enter and exit trades accordingly.
+
+#### 1. Entry and Exit Conditions
+
+**Entry Conditions:**
+- **RSI Condition:** Look for assets where the RSI is crossing above 30 for long positions (indicating the likely beginning of a new upward momentum) or crossing below 70 for short positions (indicating the likely beginning of new downward momentum).
+- **Moving Averages Condition:**
+  - **For Long Positions:** The short-term moving average (e.g., 10-day EMA) should cross above the long-term moving average (e.g., 50-day EMA), indicating a bullish momentum.
+  - **For Short Positions:** The short-term moving average should cross below the long-term moving average, suggesting bearish momentum.
+- **Confirmation:** Both the RSI condition and the moving average crossover condition must be satisfied within a short timeframe (e.g., two consecutive trading days) to confirm the entry.
+
+**Exit Conditions:**
+- **For Long Positions:**
+  - Exit when the RSI crosses above 70, indicating overbought conditions.
+  - Exit when the short-term moving average crosses below the long-term moving average.
+- **For Short Positions:**
+  - Exit when the RSI crosses below 30, indicating oversold conditions.
+  - Exit when the short-term moving average crosses above the long-term moving average.
+- **Time-Based Exit:** If neither condition is met, exit the position after a predetermined holding period to avoid adverse risk.
+
+#### 2. Risk Management Rules
+
+- **Stop-Loss Orders:** Set a stop-loss at 2% below the entry price for long positions and 2% above for short positions. Adjust this percentage according to the asset's volatility.
+- **Take-Profit Orders:** Set a take-profit order at approximately 4% above the entry price for long positions and 4% below for short positions.
+- **Risk/Reward Ratio:** Aim for a minimum risk/reward ratio of 1:2, ensuring potential gains justify the risks undertaken.
+
+#### 3. Position Sizing Approach
+
+- Use the percentage risk model where you risk a fixed percentage of your total trading capital on each trade (commonly 1-2%). Calculate position size using:
+  
+  Position Size = (Account Equity x Risk per Trade in percentage) / (Entry Price - Stop Loss Price).
+
+- This ensures that position size is correlated with account size and the specific trade's risk.
+
+#### 4. Market Conditions where it Works Best
+
+- **Trending Markets:** This strategy is most effective in trending markets where momentum can carry prices significantly after a breakout.
+- **Volatile Conditions:** Moderate to high volatility conditions improve potential returns as they often result in significant price movements.
+
+#### 5. Key Parameters and Timeframes
+
+- **RSI Period:** 14-day period. Adjust as necessary based on the asset's specific risk profile.
+- **Moving Averages:** 10-day EMA for short-term and 50-day EMA for long-term analysis to capture medium-term trends.
+- **Timeframe:** Suitable for daily and weekly charts, allowing positions to remain open from several days to several weeks.
+
+#### 6. Expected Performance Characteristics
+
+- **Win Rate:** Historically, momentum-based strategies may have a modest win rate, often between 40-60%, but compensate with favorable risk/reward ratios.
+- **Drawdowns:** Expect sporadic drawdowns during periods of market consolidation as momentum signals may provide false positives.
+- **Profitability:** Overall profitability will depend on maintaining discipline in risk management and leveraging potential momentum gains significantly exceeding losses.
+
+This strategy emphasizes disciplined entries and exits, robust risk management, and position sizing to optimize risk-reward dynamics while capitalizing on momentum-driven market conditions.

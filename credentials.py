@@ -22,5 +22,12 @@ TRADELOCKER_CONFIG: Dict[str, Any] = {
     "SERVER": os.getenv("TRADELOCKER_SERVER"),
 }
 
+POLYGON_CONFIG: Dict[str, Any] = {
+    "API_KEY": os.getenv("POLYGON_API_KEY"),
+    "IS_PAID_SUBSCRIPTION": os.getenv("POLYGON_IS_PAID_SUBSCRIPTION", "true").lower() == "true",
+    "USE_MCP_SERVER": os.getenv("POLYGON_USE_MCP_SERVER", "false").lower() == "true",
+    "MCP_SERVER_NAME": "polygon-io",
+}
+
 DATA_ROOT: str | None = os.getenv("DATA_ROOT")
 

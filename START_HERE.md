@@ -142,6 +142,16 @@ TRADELOCKER_CONFIG = {
 ```bash
 python agents/runner.py --spec strategies/zrce_second_chance/strategy_spec.json
 ```
+- Generate strategy from various inputs (PDF/YouTube/text → strategy description → spec):
+```bash
+python tools/strategy_generator.py "Create a momentum strategy using RSI and moving averages" --slug momentum_rsi
+python tools/strategy_generator.py path/to/research.pdf --slug pdf_strategy
+python tools/strategy_generator.py "https://youtube.com/watch?v=VIDEO_ID" --slug youtube_strategy
+```
+- Complete AI15+RBI pipeline (input → strategy → spec → backtest → evaluate):
+```bash
+python tools/ai15_rbi.py "Create a mean reversion strategy using Bollinger Bands" --slug bb_mean_reversion --demo --symbol SPY
+```
 - One-command RBI workflow (research→spec→code→backtest→evaluate→fix/deploy):
 ```bash
 python tools/rbi.py --slug sma_demo --demo --symbol SPY

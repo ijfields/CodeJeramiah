@@ -1,0 +1,5 @@
+Create a TTM Squeeze strategy on the SPY 1-hour chart.
+The strategy should identify periods of low volatility (the "squeeze") when the Bollinger Bands are inside the Keltner Channels.
+When the squeeze "fires" (Bollinger Bands move back outside the Keltner Channels), enter a trade in the direction of the momentum.
+Use a momentum indicator like RSI to confirm the direction of the trade.
+Implement a clear risk management plan with a stop loss and a take profit target for each trade.

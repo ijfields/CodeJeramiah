@@ -1,0 +1,55 @@
+**Trading Strategy Instructions: Long Christmas Tree Spread Variation with Calls**
+
+**Objective:** 
+The goal is to profit from neutral stock price action, where the stock trades sideways within a narrow range. The strategy involves a defined maximum loss, which is limited to the initial debit paid to enter the position.
+
+**Strategy Setup:**
+
+1. **Determine the Central Strike:**
+   - Identify the stock you wish to trade; in this example, we use PEN (Penn National Gaming).
+   - Choose an expiration date where you believe the stock will have neutral price movement (for this example, May 6th).
+   - Select the central strike price around which you believe the stock will close at expiration. Assume this is $37.50 for PEN based on the trader's expectation.
+
+2. **Sell Multiple Calls:**
+   - Sell three calls at the central strike price ($37.50 in the example).
+
+3. **Buy Calls Below Central Strike:**
+   - Buy two calls at the strike price immediately below the central strike ($37.00 in the example).
+
+4. **Buy Call Above Central Strike at Double Distance:**
+   - Determine the distance between the central strike and the strike where you bought calls. In this example, it's $0.50 ($37.50 - $37.00).
+   - Double this distance to establish the strike for the next call purchase — $1.00 in this example.
+   - Buy one call at the strike price that is double the distance above the central strike ($38.50 in the example, which is $37.50 central strike plus $1.00 distance).
+
+**Conditions for Backtesting:**
+
+- **Entry Conditions:**
+  - Execute the trades listed in the strategy setup at the chosen expiration date (May 6th) with the provided strike prices based on the current stock price.
+
+- **Exit Conditions:**
+  - The strategy is designed to reach maximum profitability if the stock price closes exactly at the central strike price on the day of option expiration.
+  - There are two breakeven points; calculate these points based on the debit paid and the distance between the strikes:
+    - Lower breakeven = Central strike price - (Debit paid + Distance to lower strike)
+    - Upper breakeven = Central strike price + (Debit paid + Distance to higher strike)
+  - If, at any point before expiration, the profit exceeds a pre-defined threshold (e.g., 80% of maximum potential profit), consider closing the position to lock in gains.
+  - Otherwise, allow the position to expire to realize full profit or loss.
+  
+- **Profit and Loss Calculation:**
+  - Maximum profit is capped at the difference between the central strike and the lower strike minus the initial debit, multiplied by 100 (number of shares per option contract), limited to the number of contracts. Take the value of one of these spreads and subtract the debit, then multiply this value by the number of spreads traded.
+  - The maximum loss is limited to the debit paid for entering the trade, multiplied by the total number of spreads.
+  
+- **Additional Considerations for Backtest:**
+  - Include the effect of commissions and fees if applicable.
+  - Account for early assignment risk by avoiding expiration dates close to dividend dates.
+  - Conduct sensitivity analysis with varying levels of implied volatility (IV) to assess the impact on strategy performance.
+  
+**Metrics to Track:**
+- Total Profit/Loss
+- Return on Investment (ROI)
+- Percentage of successful trades that reach at least one of the breakeven points or the maximum profit point.
+- The impact of IV changes on the P&L.
+
+**Notes:** 
+- The backtest should use historical option data, including prices and implied volatility, to simulate trades.
+- The initial capital allocation and position sizing should be consistent with the defined risk parameters of the strategy.
+- The backtest should cover a significant period and various market conditions to validate the strategy's robustness.

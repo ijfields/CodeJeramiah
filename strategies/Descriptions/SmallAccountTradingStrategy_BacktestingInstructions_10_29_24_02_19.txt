@@ -1,0 +1,40 @@
+Trading Strategy for Small Account - Instructions for Backtesting
+
+Objective:
+Develop a day trading strategy focused on maximizing returns while minimizing risk for traders with a small account. The strategy will will prioritize quality over quantity by carefully choosing the right stocks with specific criteria, managing risk effectively, and looking for setups that offer a high percentage gain possibility.
+
+Criteria for Stock Selection:
+1. Choose stocks that are priced between $1 and $20 to avoid extremely risky penny stocks and accommodate a small account size.
+2. Utilize stock scanners to identify stocks with significant price gaps from the previous day's close, indicating potential for volatility and trader interest.
+3. Screen for stocks with high relative volume compared to their average trading volume, suggesting increased interest and likelihood of momentum continuation.
+4. Consider stocks with favorable news events or catalysts that may drive significant price movements during the trading day.
+5. Check the float size of the stocks, preferring lower float stocks which can experience more price volatility due to limited supply.
+
+Entry Point and Trade Selection:
+1. Focus on recognizable pullback patterns on the 1-minute or 5-minute chart within the chosen stocks. 
+2. Look for dips in the market as potential entry points, making sure that the stock maintains overall strong momentum and is among the leading gappers or high relative volume stocks.
+3. Target stocks that have the potential to gain 20-30% based on the day’s momentum and catalysts.
+
+Position Size and Risk Management:
+1. Select a reasonable share size for each trade that aligns with the small account size without exhausting the account on a single trade.
+2. Risk a fixed amount (e.g., $50) to make a targeted return (e.g., $100) on each trade, maintaining a 1:2 risk-reward ratio.
+3. Set a daily maximum loss threshold (e.g., 5% of the account size) and stop trading if reached to preserve capital.
+4. Cease trading after three consecutive losing trades to prevent emotional decision-making and further losses.
+5. Apply stop losses appropriately for each trade to limit risk and protect from significant downside.
+
+Trade Management:
+1. Monitor the trades closely and be prepared to exit if the setup invalidates or the price reaches the pre-determined profit target or stop loss.
+2. Assess market conditions continuously, and be willing to adapt the strategy, especially during times of market strength or weakness.
+
+Pre-Market Routine:
+1. Establish a pre-market checklist to review news, analyze charts, set up scanners, and finalize the watch list before the market opens.
+2. Ensure readiness both mentally and logistically to focus on the trading session without distractions.
+
+Evaluation and Adjustment:
+1. After each trading day, review all trades to assess performance in line with the strategy.
+2. Make note of any deviations from the strategy for further discipline and improvements.
+3. Adjust share sizes, entry points, risk levels, and other variables as needed based on continuous assessment and evolving market conditions.
+
+Documentation:
+1. Record every trade executed as per the strategy, including reason for trade, entry price, exit price, share size, and risk-reward achieved.
+2. Track the daily, weekly, and monthly performance for evaluating the overall effectiveness of the strategy and for making strategic adjustments as necessary.

@@ -1,19 +1,79 @@
 ﻿{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.com/strategies/spec.schema.json",
-  "title": "Strategy Spec v1",
+  "title": "Strategy Spec v1 with Source Tracking",
   "type": "object",
   "required": ["version","name","slug","universe","timeframe","data","broker","backtest","outputs"],
   "properties": {
     "version": {"type": "string","const": "1.0"},
-    "name": {"type": "string"}, "slug": {"type": "string"},
+    "name": {"type": "string"}, 
+    "slug": {"type": "string"},
     "universe": {"type": "array","items": {"type": "string"}, "minItems": 1},
     "timeframe": {"type": "string"},
     "entry": {"type": "object"},
-    "legs": {"type": "array"}, "risk_exits": {"type": "object"}, "sizing": {"type": "object"},
+    "legs": {"type": "array"}, 
+    "risk_exits": {"type": "object"}, 
+    "sizing": {"type": "object"},
     "data": {"type": "object","required": ["source","paths","tz"]},
     "broker": {"type": "object","required": ["name","account_type"]},
     "backtest": {"type": "object","required": ["start","end","cash"]},
-    "outputs": {"type": "array","items": {"type": "string"}, "minItems": 1}
-  }
+    "outputs": {"type": "array","items": {"type": "string"}, "minItems": 1},
+    "source_tracking": {
+      "type": "object",
+      "description": "Comprehensive source tracking information for strategy discovery and management",
+      "properties": {
+        "youtube_channel": {"type": "string", "description": "YouTube channel name"},
+        "youtube_video_id": {"type": "string", "description": "YouTube video ID"},
+        "youtube_video_title": {"type": "string", "description": "YouTube video title"},
+        "youtube_video_url": {"type": "string", "description": "Full YouTube video URL"},
+        "video_publish_date": {"type": "string", "description": "Video publish date (ISO format)"},
+        "strategy_category": {
+          "type": "string", 
+          "description": "Primary strategy category",
+          "enum": [
+            "Bull Call Spread", "Bear Put Spread", "Iron Condor", "Butterfly Spread",
+            "Straddle", "Strangle", "Covered Call", "Cash Secured Put", "Calendar Spread",
+            "Diagonal Spread", "Iron Butterfly", "Jade Lizard", "Poor Man's Covered Call",
+            "Wheel Strategy", "Naked Call", "Naked Put", "Stock Strategy", "Forex Strategy",
+            "Futures Strategy", "Crypto Strategy"
+          ]
+        },
+        "strategy_subcategory": {"type": "string", "description": "Strategy subcategory or variation"},
+        "market_type": {
+          "type": "string", 
+          "description": "Market type",
+          "enum": ["Options", "Stocks", "Futures", "Forex", "Crypto"]
+        },
+        "underlying_asset": {"type": "string", "description": "Primary underlying asset (e.g., TSLA, SPY, EUR/USD)"},
+        "analysis_date": {"type": "string", "description": "Date when strategy was demonstrated (ISO format)"},
+        "chart_timeframe": {"type": "string", "description": "Chart timeframe used in analysis (e.g., 1H, 4H, Daily)"},
+        "entry_conditions": {
+          "type": "array", 
+          "items": {"type": "string"},
+          "description": "List of entry conditions for the strategy"
+        },
+        "exit_conditions": {
+          "type": "array", 
+          "items": {"type": "string"},
+          "description": "List of exit conditions for the strategy"
+        },
+        "manual_dates": {
+          "type": "object",
+          "description": "Manually extracted dates from video content",
+          "additionalProperties": {"type": "string"}
+        },
+        "confidence_score": {
+          "type": "number", 
+          "minimum": 0.0, 
+          "maximum": 1.0,
+          "description": "Confidence score for extracted information (0.0 to 1.0)"
+        },
+        "notes": {"type": "string", "description": "Additional notes about the strategy source"},
+        "created_at": {"type": "string", "description": "Strategy creation timestamp (ISO format)"},
+        "updated_at": {"type": "string", "description": "Strategy last update timestamp (ISO format)"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
 }

@@ -1,0 +1,233 @@
+{
+  "name": "TTM Squeeze MCP Enhanced Options Strategy",
+  "description": "Advanced TTM Squeeze scanner with Polygon.io MCP server integration for real-time market intelligence",
+  "version": "1.0.0",
+  "author": "CodeJeramiah Trading System",
+  "created_date": "2025-01-07",
+  "last_modified": "2025-01-07",
+  
+  "strategy_type": "options_scanning",
+  "asset_classes": ["stocks", "etfs", "options"],
+  "timeframes": ["1h", "4h", "1d"],
+  "markets": ["US_EQUITIES"],
+  
+  "core_methodology": {
+    "primary_indicator": "TTM Squeeze",
+    "signal_generation": "bollinger_keltner_squeeze_detection",
+    "entry_criteria": [
+      "TTM Squeeze active (Bollinger Bands inside Keltner Channels)",
+      "Minimum 5 consecutive squeeze bars",
+      "ATR >= $2.00 for volatility",
+      "Volume >= 1M shares daily average",
+      "Price range: $10 - $500",
+      "MCP news sentiment > -0.3",
+      "Market status: OPEN"
+    ],
+    "exit_criteria": [
+      "Technical profit target: +10%",
+      "Technical stop loss: -5%",
+      "TTM Squeeze release signal",
+      "MCP news sentiment < -0.4 (emergency exit)",
+      "Market close"
+    ]
+  },
+  
+  "mcp_enhancements": {
+    "enabled": true,
+    "features": [
+      "real_time_market_status",
+      "news_sentiment_analysis", 
+      "price_validation",
+      "data_consistency_checks"
+    ],
+    "integration_points": {
+      "entry_validation": "Block trades with negative sentiment < -0.3",
+      "exit_acceleration": "Force exit on sentiment < -0.4", 
+      "market_timing": "Only trade when market is open",
+      "data_validation": "Cross-validate prices with MCP server"
+    },
+    "fallback_behavior": "Graceful degradation to traditional signals if MCP unavailable"
+  },
+  
+  "technical_parameters": {
+    "ttm_squeeze": {
+      "bollinger_period": 20,
+      "bollinger_stddev": 2.0,
+      "keltner_period": 20,
+      "keltner_multiplier": 1.5,
+      "minimum_squeeze_bars": 5
+    },
+    "risk_management": {
+      "risk_per_trade": 0.02,
+      "max_positions": 3,
+      "max_symbols": 3,
+      "profit_target": 0.10,
+      "stop_loss": 0.05
+    },
+    "filtering": {
+      "min_volume": 1000000,
+      "min_price": 10.0,
+      "max_price": 500.0,
+      "rsi_period": 14,
+      "rsi_threshold": 50
+    },
+    "options_parameters": {
+      "target_dte": 30,
+      "target_delta": 0.30,
+      "option_type": "calls_and_puts"
+    }
+  },
+  
+  "universe": {
+    "primary_symbols": [
+      "SPY", "QQQ", "IWM", "DIA"
+    ],
+    "secondary_symbols": [
+      "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA",
+      "JPM", "BAC", "XLF"
+    ],
+    "total_universe_size": 12,
+    "selection_criteria": [
+      "High options volume and liquidity",
+      "Consistent news coverage for sentiment analysis",
+      "Strong correlation with market movements"
+    ]
+  },
+  
+  "data_sources": {
+    "primary": "polygon_flat_files",
+    "real_time": "polygon_mcp_server", 
+    "validation": "cross_source_comparison",
+    "news": "polygon_news_api",
+    "market_status": "polygon_market_status_api"
+  },
+  
+  "performance_expectations": {
+    "win_rate": "65-75%",
+    "average_trade_duration": "2-5 days",
+    "max_drawdown": "15%",
+    "annual_return_target": "20-30%",
+    "sharpe_ratio_target": "> 1.5"
+  },
+  
+  "backtesting_configuration": {
+    "start_date": "2021-01-01",
+    "end_date": "2024-12-31",
+    "initial_capital": 100000,
+    "benchmark": "SPY",
+    "commission": 0.005,
+    "slippage": 0.001,
+    "mcp_mode": "simulated"
+  },
+  
+  "deployment_requirements": {
+    "python_version": ">=3.8",
+    "key_dependencies": [
+      "lumibot>=3.18.2",
+      "pandas>=2.2.2",
+      "numpy>=1.26.4",
+      "requests>=2.32.2"
+    ],
+    "mcp_requirements": [
+      "mcp-server-polygon",
+      "claude_desktop_config.json configured",
+      "POLYGON_API_KEY environment variable"
+    ],
+    "minimum_capital": 25000,
+    "recommended_capital": 100000
+  },
+  
+  "monitoring_metrics": {
+    "trading_metrics": [
+      "total_trades",
+      "win_rate",
+      "average_profit_loss",
+      "max_drawdown",
+      "sharpe_ratio"
+    ],
+    "mcp_metrics": [
+      "mcp_blocked_trades",
+      "mcp_accelerated_exits", 
+      "news_sentiment_accuracy",
+      "price_validation_success_rate",
+      "market_status_uptime"
+    ],
+    "operational_metrics": [
+      "api_call_usage",
+      "data_latency",
+      "error_rates",
+      "system_uptime"
+    ]
+  },
+  
+  "risk_controls": {
+    "position_limits": {
+      "max_position_size": "2% of portfolio",
+      "max_sector_exposure": "20%",
+      "max_correlation": 0.7
+    },
+    "market_risk": {
+      "vix_threshold": 40,
+      "market_drawdown_limit": "20%",
+      "news_sentiment_floor": -0.5
+    },
+    "operational_risk": {
+      "max_api_failures": 5,
+      "data_staleness_limit": "15 minutes",
+      "mcp_fallback_required": true
+    }
+  },
+  
+  "testing_scenarios": {
+    "unit_tests": [
+      "ttm_squeeze_calculation",
+      "mcp_integration_connectivity",
+      "news_sentiment_parsing",
+      "risk_management_triggers"
+    ],
+    "integration_tests": [
+      "end_to_end_trading_flow",
+      "mcp_failover_behavior",
+      "data_source_validation",
+      "performance_tracking"
+    ],
+    "stress_tests": [
+      "high_volatility_periods",
+      "news_driven_market_events",
+      "api_outage_scenarios",
+      "extreme_price_movements"
+    ]
+  },
+  
+  "documentation_links": {
+    "strategy_guide": "docs/strategies/ttm_squeeze_mcp_enhanced/README.md",
+    "mcp_setup": "docs/mcp_integration/polygon_setup.md",
+    "troubleshooting": "docs/troubleshooting/mcp_issues.md",
+    "performance_reports": "backtest_results/ttm_squeeze_mcp_enhanced/"
+  },
+  
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2025-01-07",
+      "changes": [
+        "Initial implementation with Polygon MCP integration",
+        "News sentiment analysis integration",
+        "Real-time market status checking",
+        "Enhanced data validation framework",
+        "Comprehensive risk management system"
+      ]
+    }
+  ],
+  
+  "tags": [
+    "ttm_squeeze",
+    "options_trading", 
+    "mcp_integration",
+    "polygon_io",
+    "sentiment_analysis",
+    "real_time_data",
+    "risk_management",
+    "technical_analysis"
+  ]
+}

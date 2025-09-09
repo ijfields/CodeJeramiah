@@ -1,0 +1,69 @@
+# ZRCE Strategy Showcase: Product Requirements Document
+
+## 1. Overview
+
+The goal of this project is to elevate the existing ZRCE (Zone, Reversal, Confirmation, Entry) options trading strategy into a polished, compelling showcase for the alpha launch of the RBI (retail-investor-focused backtesting and automation) system. This involves refining the strategy's logic, ensuring robust backtesting capabilities, creating comprehensive analytics, and preparing it for a successful forward-testing and pilot program.
+
+The target audience consists of retail traders who are familiar with basic options concepts and are looking for a systematic, rule-based approach to day trading. The showcase should demonstrate the strategy's potential profitability, its clear and logical decision-making process, and the power of the RBI system to backtest, analyze, and automate such strategies.
+
+## 2. Key Objectives
+
+- **Refine and Solidify Strategy Logic**: Incorporate the "second chance" confirmation logic and other community-driven improvements into a single, cohesive strategy.
+- **Ensure Robust and Reproducible Backtests**: Establish a reliable data pipeline using Polygon Flat Files and create a scalable backtesting framework that produces deterministic results with realistic fee and slippage models.
+- **Provide Comprehensive Analytics**: Develop detailed performance analytics and visualizations that allow users to understand the strategy's behavior, strengths, and weaknesses.
+- **Achieve Parity with Manual Strategy**: Verify that the automated strategy's logic and trade entries align with the principles and examples from Maurice Kenny's 'Day Trade Like a Millionaire' eBook and associated match cards.
+- **Prepare for Forward Testing and Pilot**: Create a clear path for deploying the strategy in a paper trading environment and for a friends-and-family pilot program.
+- **Demonstrate Scalability**: Show how a small account (e.g., $150) can scale over time by reinvesting profits and increasing the number of contracts traded.
+
+## 3. Core Features
+
+### 3.1. Data Pipeline and Management
+- Implement a script to download and preprocess Polygon options Flat Files.
+- Normalize all time-series data to EST and store it in a processed Parquet format.
+- Ensure the data pipeline can backfill at least two years of historical data for SPY.
+- Implement a fallback mechanism to use the live Polygon API if Flat Files data is unavailable for a specific day.
+
+### 3.2. Scalable Backtesting Framework
+- Integrate a realistic fee model based on a typical retail broker (e.g., Tradier).
+- Implement a slippage model to simulate real-world execution.
+- Ensure that backtest runs are deterministic and reproducible.
+- Create a batch runner to execute parameter sweeps and long-window backtests.
+
+### 3.3. Strategy Logic and Configuration
+- Consolidate the "second chance" logic from `ZRCE_Strategy_Second_Chance.py` into the main strategy file.
+- Make all key strategy parameters configurable, including take-profit levels, stop-loss levels, trailing stop settings, and partial profit-taking rules.
+- Implement dynamic profit targets based on VWAP, pivot points, or minor zones.
+- Implement configurable time-based exits (e.g., max hold time, end-of-day flatten).
+
+### 3.4. Analytics and Reporting
+- Develop a script to generate comprehensive performance analytics from backtest results.
+- Create a "tearsheet" that includes key metrics such as Sharpe ratio, Sortino ratio, max drawdown, and win rate.
+- Visualize trade performance with equity curves, drawdown charts, and exit reason distributions.
+- Implement a trade tracker that logs detailed information about each trade, including setup grade, entry/exit reasons, and P&L.
+
+### 3.5. Match Card Parity and Grading
+- Codify the A+/B+/C+/D/F/S setup grading system from the MK University materials.
+- Create a parity testing harness that compares the automated strategy's decisions to known trade setups from match cards and transcripts.
+- Implement a `--require_aplus` mode for backtests to only consider the highest quality setups.
+
+### 3.6. Forward Demo and Pilot Program
+- Prepare the strategy for deployment in a paper trading environment.
+- Create a simplified runner script and a quickstart guide for a friends-and-family pilot program.
+- Develop a read-only dashboard to share pilot program results.
+
+## 4. User Experience
+- The primary user for the alpha launch is the internal team and a small group of pilot users.
+- The showcase should be presented through a combination of backtest reports, analytics dashboards, and clear documentation.
+- The configuration and execution of backtests should be straightforward and well-documented.
+
+## 5. Assumptions and Dependencies
+- Access to Polygon options Flat Files is available and reliable.
+- The Lumibot backtesting framework is suitable for the strategy's needs.
+- The core principles of the ZRCE strategy as described in the MK University materials are sound.
+
+## 6. Success Metrics
+- A 2-year backtest of the refined strategy demonstrates a profitable equity curve with a Sharpe ratio greater than 1.0.
+- The automated strategy achieves at least 90% parity with the decisions documented in the MK University match cards for a set of known setup dates.
+- The analytics dashboard provides clear and actionable insights into the strategy's performance.
+- The forward demo runs for at least two weeks without major issues and produces results that are consistent with backtests (accounting for slippage).
+- At least 80% of pilot users report that they understand the strategy and find the results compelling.

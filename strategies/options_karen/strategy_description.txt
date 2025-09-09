@@ -1,0 +1,55 @@
+**Eurodollar Options Combination Trading Strategy**
+
+**Objective:**
+To profit from volatility and directional movements in the Eurodollar futures market by leveraging combination trades like straddles, strangles, ratio spreads, and vertical spreads.
+
+**1. Entry Conditions:**
+
+- **Straddles and Strangles:** Enter when implied volatility is lower than historical volatility, anticipating significant market movement or increased volatility. Use when the underlying price is near the midpoint of available strikes for strangles, or at-the-money for straddles.
+  
+- **Ratio Spreads:** Enter when expecting a slight directional move and moderate changes in volatility. This is suitable when the underlying asset price is closer to one strike but not expected to move significantly past it.
+
+- **Vertical Spreads:** Enter when expecting a definitive directional move in the underlying rate, either bullish (bull spread) or bearish (bear spread).
+
+**2. Exit Conditions:**
+
+- **Profit Target:** Set a profit target based on historical volatility patterns and expected market moves. Exit when the target is achieved.
+
+- **Time Decay Consideration:** If the strategy is initiated with a specific time decay profile (e.g., straddles with long expirations), monitor and exit positions as time decay accelerates near expiration.
+
+- **Volatility Reversal:** Exit if implied volatility spikes significantly beyond historical volatility or the anticipated market move takes place, and volatility starts to revert.
+
+**3. Risk Management Rules:**
+
+- **Stop Losses:** Implement a stop loss based on a percentage of the premium paid or a set percentage of the portfolio's total value, typically 2-3% per trade to limit losses.
+
+- **Position Sizing:** Use a risk-based position sizing method, ensuring no single trade exceeds a predefined risk threshold, such as 1-2% of total portfolio value.
+
+**4. Position Sizing Approach:**
+
+- Calculate the maximum acceptable loss per trade (e.g., 1% of total portfolio).
+- Determine the premium paid for each options combination and adjust the number of contracts to fit within this risk tolerance.
+
+**5. Market Conditions:**
+
+- **Volatility Conditions:** Best suited in environments where volatility is expected to increase or where volatility is low but expected to rise.
+  
+- **Interest Rate Trends:** Particularly effective when anticipating significant movements in LIBOR rates or when market sentiment suggests a shift in interest rate trends.
+
+**6. Key Parameters and Timeframes:**
+
+- **Expiry Selection:** Choose expirations that align with expected market events or economic announcements, typically 3-6 months out.
+- **Strike Selection:** For straddles and strangles, focus on at-the-money or slightly out-of-the-money options. For spreads, select strikes that align with expected price movements.
+
+**7. Expected Performance Characteristics:**
+
+- **Profitability:** Potential for high returns in volatile markets or when significant market movements occur.
+- **Drawdowns:** Controlled by strict adherence to stop-loss rules and position sizing.
+
+**8. Implementation Considerations:**
+
+- **Bid-Ask Spread:** Monitor spreads, particularly for large orders, to ensure cost efficiency.
+- **Execution:** Prefer executing combination orders as a single unit to minimize execution risk and possibly reduce transaction costs.
+- **Market Liquidity:** Ensure adequate market liquidity, especially for large orders, to minimize slippage.
+
+This strategy is designed to leverage the unique characteristics of Eurodollar options, capitalizing on both volatility and directional plays while maintaining a disciplined approach to risk management and position sizing.

@@ -1,0 +1,27 @@
+
+    Welcome to my TTM Squeeze scanner setup tutorial. Today I'm going to show you 
+    how to set up a scanner in ThinkOrSwim to find TTM Squeeze opportunities.
+    
+    First, let's talk about the indicators we need. We'll be using Bollinger Bands 
+    with a 20-period setting and 2 standard deviations. For the Keltner Channels, 
+    we'll use a 20-period EMA with a 1.5 multiplier.
+    
+    For momentum confirmation, we'll add RSI with a 14-period setting. We want to 
+    look for RSI above 50 for bullish setups and below 50 for bearish setups.
+    
+    Now for the scanner filters. We want stocks with at least 1 million in daily 
+    volume for liquidity. Price should be above $10 to avoid penny stocks.
+    
+    The key signal we're looking for is the squeeze release. This happens when 
+    Bollinger Bands were inside the Keltner Channels (squeeze condition) and then 
+    break outside (release condition).
+    
+    For risk management, we'll use a 2% stop loss and look for 4% profit targets. 
+    We'll also use trailing stops to protect our profits.
+    
+    Let's set up the scanner to look at major ETFs like SPY, QQQ, and IWM, plus 
+    some liquid stocks like AAPL, MSFT, GOOGL, TSLA, and NVDA.
+    
+    We'll scan on the 1-hour timeframe to catch intraday opportunities. The scanner 
+    will run in real-time and alert us when it finds squeeze release setups.
+    

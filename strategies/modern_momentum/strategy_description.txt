@@ -1,0 +1,65 @@
+### Momentum Trading Strategy Using RSI and Moving Averages
+
+#### Strategy Overview
+This trading strategy combines the Relative Strength Index (RSI) and moving averages to capture momentum in trending markets. It aims to enter trades during strong momentum and exit before reversals, employing modern risk management techniques to protect the portfolio.
+
+#### 1. Clear Entry and Exit Conditions
+
+**Entry Conditions:**
+- **Bullish Entry:**
+  - RSI (14) crosses above 30 (oversold level), indicating a potential upward momentum.
+  - The price crosses above the 50-period Simple Moving Average (SMA) from below.
+  - Confirm the trend with a 200-period SMA: the price should be above the 200-period SMA to ensure a long-term uptrend.
+- **Bearish Entry:**
+  - RSI (14) crosses below 70 (overbought level), indicating potential downward momentum.
+  - The price crosses below the 50-period SMA from above.
+  - Confirm the trend with a 200-period SMA: the price should be below the 200-period SMA to ensure a long-term downtrend.
+
+**Exit Conditions:**
+- **Bullish Exit:**
+  - RSI crosses above 70, indicating overbought conditions.
+  - Price closes below the 50-period SMA.
+- **Bearish Exit:**
+  - RSI crosses below 30, indicating oversold conditions.
+  - Price closes above the 50-period SMA.
+
+#### 2. Risk Management Rules
+
+- **Stop Loss:**
+  - Set a stop loss below the most recent swing low for long positions and above the most recent swing high for short positions. This will help protect against significant adverse moves.
+- **Trailing Stop:**
+  - Implement a trailing stop of 2 ATR (Average True Range) to lock in profits as the trade moves in your favor.
+
+#### 3. Position Sizing Approach
+
+- Use a risk-based position sizing approach, risking 1-2% of the total trading capital per trade.
+- Calculate position size using the formula:
+  \[
+  \text{Position Size} = \frac{\text{Account Risk in Dollars}}{\text{Entry Price - Stop Loss Price}}
+  \]
+
+#### 4. Market Conditions Where It Works Best
+
+- This strategy is best suited for trending markets where clear momentum is present.
+- Avoid using this strategy in choppy or sideways markets as false signals may occur.
+
+#### 5. Key Parameters and Timeframes
+
+- **RSI Period:** 14
+- **Short-term SMA:** 50 periods
+- **Long-term SMA:** 200 periods
+- **Timeframe:** 1-hour or 4-hour charts for short to medium-term trades. Daily charts can be used for longer-term positioning.
+
+#### 6. Expected Performance Characteristics
+
+- The strategy is expected to perform well in markets with strong directional trends.
+- It may experience drawdowns during periods of consolidation or range-bound conditions.
+- Profitability will be enhanced by disciplined adherence to entry/exit rules and risk management practices.
+
+#### 7. Implementation Considerations
+
+- Regularly review and adjust the parameters based on changing market conditions.
+- Consider using automated trading platforms for precise execution and to eliminate emotional decision-making.
+- Continuously backtest the strategy on relevant historical data to ensure robustness and to adapt to any market changes.
+
+By following these guidelines, traders can effectively implement this momentum strategy using RSI and moving averages to capitalize on trending markets while managing risk effectively.

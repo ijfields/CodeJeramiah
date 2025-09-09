@@ -1,0 +1,8 @@
+ticker,scan_date,price,atr,volume,consecutive_squeeze_days,currently_squeezed,meets_criteria,timeframe,include_premarket
+GOOGL,2021-03-31,2062.52,43.63,2094548,5,True,True,1d,True
+TMO,2021-03-31,456.38,10.78,1542647,5,True,True,1d,True
+IRBT,2021-03-31,122.18,7.41,789931,5,True,True,1d,True
+MSFT,2021-03-31,235.77,4.97,42438271,5,True,True,1d,True
+VRTX,2021-03-31,214.89,4.89,1516050,5,True,True,1d,True
+JPM,2021-03-31,152.23,3.85,15411198,5,True,True,1d,True
+SBUX,2021-03-31,109.27,2.64,6383546,5,True,True,1d,True

@@ -1,0 +1,69 @@
+### Optionable Strategy Backtest Instructions
+
+**Objective**: The goal of the strategy is to generate consistent returns with managed risk by engaging in the following activities:
+
+1. Selling cash-secured put options on stocks that traders would be comfortable owning if the stock price were lower.
+2. Turning assigned stocks into covered call positions by selling covered calls.
+3. Selling put options at different strike prices and with different expiration dates (vertical and horizontal diversification).
+4. Gradually entering positions to manage exposure to market fluctuations.
+
+**Entry Criteria for Selling Cash-Secured Puts**:
+
+- Select stocks that are stable, mature, consistently profitable, and exhibiting growth.
+- Ensure the selected stocks have favorable technical indicators, such as being above key moving averages and showing strong support levels.
+- Choose stocks that are not highly volatile, with a preference for less volatility like Kroger (KR) over more volatile stocks like Tesla (TSLA).
+- Limit the total amount at risk in any one position to 2-3% of the overall portfolio, allowing it to increase to a maximum of 5% if the position moves against the trader.
+  
+**Strike Price and Expiration Selection for Puts**:
+
+- Sell put options with strike prices below the current market price, where the trader would be comfortable owning the stock.
+- Choose expiration dates between 20 to 60 days out.
+- Use Delta as a guide for probability, with a preference for options with a Delta that indicates a balance between a decent premium and a lower probability of assignment.
+
+**Management of Assigned Stocks**:
+
+- If assigned, sell covered calls on the stock to generate income.
+- Set the strike price of the calls based on the stock's current performance and technical analysis.
+- Adjust the strike prices higher when the stock is performing well and lower when it is weak. 
+
+**Money Management**:
+
+- Diversify the portfolio vertically by selling puts at various strike prices.
+- Employ horizontal diversification by selling puts with different expiration dates for further risk management.
+- Enter positions gradually, especially when selling multiple put options, to take advantage of lower prices if the market drops.
+- Have sufficient cash reserves available to cover the potential assignment of stocks without being overleveraged.
+- Adjust the position sizing according to market conditions and the portfolio's performance.
+
+**Exit Criteria**:
+
+- If the stock stays above the put strike price at expiration, the option expires worthless, and the trader retains the premium.
+- If the stock is assigned, sell covered calls with an appropriate strike price and expiration date.
+- Manage covered calls such that if the stock rises above the call strike price by expiration, let the stock be called away for a profit.
+
+**Technical Analysis**:
+
+- Analyze historical stock price behavior, moving averages, and chart patterns to select strike prices and manage positions.
+- Monitor for resistance-turned-support levels to identify strong entry points for put option sales.
+- In case of significant changes in a stock's net income or fundamental outlook, reconsider ongoing positions and adjust strategy as needed.
+
+**Additional Considerations**:
+
+- Consider broad-based ETFs like SPY for diversification and to minimize individual company risks.
+- Regularly review financial data and technical indicators to manage ongoing option positions and make informed decisions about entry and exit points.
+- Update the strategy periodically based on market conditions, portfolio performance, and individual stock assessments.
+
+**Backtest Parameters**:
+
+- Duration of backtest: minimum of 1 year.
+- Frequency of evaluation: Monitor positions weekly.
+- Profit and loss assessment: Calculate net profit or loss after each option expiration or assignment.
+- Impact of transaction costs: Include the cost of trading options in the net profit/loss calculation.
+- Data requirements: Historical price data, option chain data (including implied volatility and Delta values), and company fundamental data.
+
+Please ensure that the backtest includes detailed reporting for:
+
+- Overall profitability of the strategy.
+- The percentage of options that expire worthless versus those that result in stock assignment.
+- Performance during different market conditions (e.g., bullish, bearish, flat).
+
+**Note**: This strategy assumes a level of proficiency in options trading and risk management. If the AI lacks this knowledge, additional research or training may be required before implementing the strategy.

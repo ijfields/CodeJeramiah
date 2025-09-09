@@ -1,0 +1,25 @@
+{
+  "name": "Modern Momentum",
+  "slug": "modern_momentum",
+  "description": "AI-generated strategy",
+  "strategy_description": "### Momentum Trading Strategy Using RSI and Moving Averages\n\n#### Strategy Overview\nThis trading strategy combines the Relative Strength Index (RSI) and moving averages to capture momentum in trending markets. It aims to enter trades during strong momentum and exit before reversals, employing modern risk management techniques to protect the portfolio.\n\n#### 1. Clear Entry and Exit Conditions\n\n**Entry Conditions:**\n- **Bullish Entry:**\n  - RSI (14) crosses above 30 (oversold level), indicating a potential upward momentum.\n  - The price crosses above the 50-period Simple Moving Average (SMA) from below.\n  - Confirm the trend with a 200-period SMA: the price should be above the 200-period SMA to ensure a long-term uptrend.\n- **Bearish Entry:**\n  - RSI (14) crosses below 70 (overbought level), indicating potential downward momentum.\n  - The price crosses below the 50-period SMA from above.\n  - Confirm the trend with a 200-period SMA: the price should be below the 200-period SMA to ensure a long-term downtrend.\n\n**Exit Conditions:**\n- **Bullish Exit:**\n  - RSI crosses above 70, indicating overbought conditions.\n  - Price closes below the 50-period SMA.\n- **Bearish Exit:**\n  - RSI crosses below 30, indicating oversold conditions.\n  - Price closes above the 50-period SMA.\n\n#### 2. Risk Management Rules\n\n- **Stop Loss:**\n  - Set a stop loss below the most recent swing low for long positions and above the most recent swing high for short positions. This will help protect against significant adverse moves.\n- **Trailing Stop:**\n  - Implement a trailing stop of 2 ATR (Average True Range) to lock in profits as the trade moves in your favor.\n\n#### 3. Position Sizing Approach\n\n- Use a risk-based position sizing approach, risking 1-2% of the total trading capital per trade.\n- Calculate position size using the formula:\n  \\[\n  \\text{Position Size} = \\frac{\\text{Account Risk in Dollars}}{\\text{Entry Price - Stop Loss Price}}\n  \\]\n\n#### 4. Market Conditions Where It Works Best\n\n- This strategy is best suited for trending markets where clear momentum is present.\n- Avoid using this strategy in choppy or sideways markets as false signals may occur.\n\n#### 5. Key Parameters and Timeframes\n\n- **RSI Period:** 14\n- **Short-term SMA:** 50 periods\n- **Long-term SMA:** 200 periods\n- **Timeframe:** 1-hour or 4-hour charts for short to medium-term trades. Daily charts can be used for longer-term positioning.\n\n#### 6. Expected Performance Characteristics\n\n- The strategy is expected to perform well in markets with strong directional trends.\n- It may experience drawdowns during periods of consolidation or range-bound conditions.\n- Profitability will be enhanced by disciplined adherence to entry/exit rules and risk management practices.\n\n#### 7. Implementation Considerations\n\n- Regularly review and adjust the parameters based on changing market conditions.\n- Consider using automated trading platforms for precise execution and to eliminate emotional decision-making.\n- Continuously backtest the strategy on relevant historical data to ensure robustness and to adapt to any market changes.\n\nBy following these guidelines, traders can effectively implement this momentum strategy using RSI and moving averages to capitalize on trending markets while managing risk effectively.",
+  "parameters": {
+    "timeframe": "1d",
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "indicators": [
+      "sma",
+      "rsi"
+    ]
+  },
+  "entry_conditions": "Based on extracted strategy",
+  "exit_conditions": "Stop loss and take profit",
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "initial_cash": 100000,
+    "commission": 0.001
+  },
+  "generated_from": "AI Strategy Generator",
+  "generated_at": "2025-08-14T23:51:20.426673"
+}

@@ -1,0 +1,227 @@
+# Polygon Data Management Rules
+
+---
+description: Best practices for downloading and managing Polygon historical data for options and equities trading
+globs: tools/download_polygon_flatfiles.py, scripts/process_*.py, data/polygon/**/*
+alwaysApply: true
+---
+
+## **📊 Polygon Data Workflow**
+
+### **Data Sources & Structure**
+
+**Available Data Types:**
+- **Options Data**: `us_options_opra/minute_aggs_v1/` (OPRA exchange)
+- **Options Data**: `us_options_sip/minute_aggs_v1/` (SIP feed)
+- **Stocks Data**: `us_stocks_sip/minute_aggs_v1/` (SIP feed)
+- **Stocks Data**: `us_stocks_sip/day_aggs_v1/` (Daily aggregates)
+
+**Data Organization:**
+```
+data/
+├── polygon/
+│   ├── options_minute/     # Raw options minute data
+│   ├── stocks_minute/      # Raw stocks minute data
+│   └── flatfiles/          # Downloaded flat files
+├── processed/
+│   ├── options_min/        # Processed parquet files
+│   └── equities_min/       # Processed parquet files
+└── raw/
+    └── polygon_flatfiles/  # Downloaded raw flat files
+```
+
+### **Download Workflow**
+
+**Step 1: Check Available Data**
+```bash
+# List available prefixes
+python scripts/list_polygon_prefix.py --prefix us_options_opra/minute_aggs_v1/
+python scripts/list_polygon_prefix.py --prefix us_stocks_sip/minute_aggs_v1/
+```
+
+**Step 2: Download Options Data**
+```bash
+# Download specific date range
+python tools/download_polygon_flatfiles.py \
+  --mode boto3 \
+  --prefix us_options_opra/minute_aggs_v1/ \
+  --contains 2023/05 \
+  --dest data/raw/polygon_flatfiles
+
+# Download specific dates
+python tools/download_polygon_flatfiles.py \
+  --mode boto3 \
+  --prefix us_options_opra/minute_aggs_v1/ \
+  --start-date 2023-05-01 \
+  --end-date 2023-05-31 \
+  --dest data/raw/polygon_flatfiles
+```
+
+**Step 3: Download Stocks Data**
+```bash
+# Download stocks data for same period
+python tools/download_polygon_flatfiles.py \
+  --mode boto3 \
+  --prefix us_stocks_sip/minute_aggs_v1/ \
+  --contains 2023/05 \
+  --dest data/raw/polygon_flatfiles
+```
+
+### **Data Processing Workflow**
+
+**Step 4: Process to Parquet Format**
+```bash
+# Process options data
+python scripts/process_options_minute_aggs.py \
+  --start-date 2023-05-01 \
+  --end-date 2023-05-31 \
+  --in-root data/polygon/options_minute \
+  --out-root data/processed/options_min
+
+# Process stocks data
+python scripts/process_stock_minute_aggs.py \
+  --start-date 2023-05-01 \
+  --end-date 2023-05-31 \
+  --in-root data/polygon/stocks_minute \
+  --out-root data/processed/equities_min
+```
+
+### **Credentials Management**
+
+**Required Environment Variables:**
+```bash
+# Polygon S3 Access (for flat files)
+POLY_S3_KEY=your_polygon_s3_key
+POLY_S3_SECRET=your_polygon_s3_secret
+
+# Polygon API (for real-time data)
+POLYGON_API_KEY=your_polygon_api_key
+```
+
+**Access via credentials.py:**
+```python
+from credentials import get_polygon_s3_key, get_polygon_s3_secret
+```
+
+### **Best Practices**
+
+**✅ DO:**
+- **Check data availability first** before downloading
+- **Use specific date ranges** to avoid downloading unnecessary data
+- **Process data immediately** after download to parquet format
+- **Validate data integrity** after processing
+- **Use consistent naming conventions** for files and directories
+- **Document data sources** and processing steps
+
+**❌ DON'T:**
+- Download entire years of data without checking availability
+- Mix different data sources without clear documentation
+- Process data without validating the source files
+- Use inconsistent file naming patterns
+- Forget to check credentials before attempting downloads
+
+### **Common Issues & Solutions**
+
+**Issue: No files downloaded**
+- **Check**: Polygon S3 credentials are set correctly
+- **Check**: Prefix path is correct and data exists
+- **Check**: Date range is valid and data is available
+
+**Issue: Processing fails**
+- **Check**: Raw data files exist in expected locations
+- **Check**: Date format matches expected pattern (YYYY-MM-DD)
+- **Check**: Output directory has write permissions
+
+**Issue: Backtest can't find data**
+- **Check**: Parquet files exist in `data/processed/` directories
+- **Check**: File naming follows expected pattern
+- **Check**: Date range matches available processed data
+
+### **Data Validation**
+
+**After Download:**
+```bash
+# Check file sizes and counts
+ls -la data/raw/polygon_flatfiles/2023/05/
+
+# Verify data integrity
+python scripts/validate_polygon_data.py --date 2023-05-01
+```
+
+**After Processing:**
+```bash
+# Check parquet file structure
+python scripts/validate_parquet_files.py --date 2023-05-01
+```
+
+### **Performance Considerations**
+
+**Download Optimization:**
+- Use specific date ranges instead of broad prefixes
+- Download during off-peak hours
+- Use parallel downloads for large datasets
+
+**Processing Optimization:**
+- Process data in chunks for large date ranges
+- Use appropriate chunk sizes for memory management
+- Validate processed files before proceeding
+
+### **Integration with Backtesting**
+
+**Data Path Configuration:**
+```python
+# In strategy configuration
+data_source = "polygon"
+data_path = "data/processed/options_min/2023/05/"
+```
+
+**Fallback Strategy:**
+- Check local processed data first
+- Download missing data if needed
+- Process to required format
+- Cache results for future use
+
+### **Documentation Requirements**
+
+**For Each Dataset:**
+- Source and date range
+- Processing steps applied
+- Validation results
+- Usage notes and limitations
+- Performance characteristics
+
+**File Naming Convention:**
+```
+{data_type}_{granularity}_{date}.parquet
+Example: spy_options_min_2023-05-01.parquet
+```
+
+### **Error Handling**
+
+**Download Errors:**
+- Log specific error messages
+- Retry with exponential backoff
+- Fall back to alternative data sources if available
+
+**Processing Errors:**
+- Validate input data before processing
+- Handle missing or corrupted files gracefully
+- Provide clear error messages for debugging
+
+### **Monitoring & Maintenance**
+
+**Regular Tasks:**
+- Monitor data freshness and completeness
+- Clean up old raw files to save space
+- Validate processed data integrity
+- Update documentation for new data sources
+
+**Performance Monitoring:**
+- Track download and processing times
+- Monitor disk space usage
+- Log data quality metrics
+- Alert on processing failures
+description:
+globs:
+alwaysApply: false
+---
