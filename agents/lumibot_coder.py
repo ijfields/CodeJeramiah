@@ -48,7 +48,7 @@ class LumibotCoder:
             try:
                 import google.generativeai as genai
                 genai.configure(api_key=self.google_key)
-                self.google_client = genai.GenerativeModel('gemini-1.5-pro')
+                self.google_client = genai.GenerativeModel('gemini-1.5-flash')
             except ImportError:
                 print("Warning: google-generativeai not installed. Install with: pip install google-generativeai")
         
@@ -147,6 +147,15 @@ Key Requirements:
 9. Add parameters dictionary with strategy settings
 10. Follow Lumibot best practices
 
+CRITICAL LUMIBOT API RULES:
+- NEVER use self.get_data() or self.register_data() - these methods don't exist
+- Use self.get_historical_prices(asset, length, timestep) for historical data
+- Access data via .df property: data.df.iloc[-1]
+- Create assets with Asset("SYMBOL", asset_type="stock") not self.broker.get_asset()
+- Check data exists before accessing: if data and len(data.df) > 0
+- Set self.sleeptime and other parameters in initialize()
+- Use correct timestep values: "minute", "5m", "15m", "30m", "60m", "day"
+
 Return ONLY the complete Python code - no explanations or markdown."""
 
         user_content = f"""Convert this strategy description into working Lumibot code:
@@ -189,6 +198,14 @@ Key Areas to Check:
 5. Error handling and edge cases
 6. Data type conversions
 7. Variable scope and initialization
+
+COMMON LUMIBOT MISTAKES TO FIX:
+- Replace self.get_data() with self.get_historical_prices(asset, length, timestep)
+- Replace self.register_data() calls (remove them - they don't exist)
+- Replace self.broker.get_asset() with Asset("SYMBOL", asset_type="stock")
+- Access data via .df property: data.df.iloc[-1]
+- Check data exists: if data and len(data.df) > 0
+- Set self.sleeptime in initialize() method
 
 Return ONLY the corrected complete Python code - no explanations."""
 

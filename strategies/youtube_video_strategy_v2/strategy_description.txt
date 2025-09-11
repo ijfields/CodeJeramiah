@@ -1,0 +1,58 @@
+## Arianne's Opening Range Breakout (ORB) Strategy for Zero DTE Options
+
+This strategy, based on Arianne's approach, focuses on selling credit spreads based on 15-minute and 60-minute opening range breakouts of the S&P 500 index.  It prioritizes simplicity, consistency, and high win rates.
+
+**1. Timeframes & Instruments:**
+
+* **Primary Timeframe:** 15-minute chart of the S&P 500 (SPX) index.
+* **Secondary Timeframe:** 60-minute chart of the SPX index.
+* **Instruments:**  Vertical credit spreads (put credit spreads for upside breakouts, call credit spreads for downside breakouts).  Arianne uses 5-wide and 10-wide spreads.
+
+**2. Entry Conditions:**
+
+* **15-Minute ORB:**
+    * Wait for the first 15-minute candle to close.
+    * Identify the high and low of this candle. This forms the opening range.
+    * **Upside Breakout:** If the price breaks above the high of the first 15-minute candle, sell a put credit spread.  *Exception:* If the first 15-minute candle is a doji, skip this breakout and wait for the next signal.
+    * **Downside Breakout:** If the price breaks below the low of the first 15-minute candle, sell a call credit spread.
+* **60-Minute ORB (Secondary Entry):**
+    * Wait for the first 60-minute candle to close.
+    * Identify the high and low of this candle.
+    * **Upside Breakout:** If the price breaks above the high of the 60-minute candle, consider selling a put credit spread (less frequently used based on the video).
+    * **Downside Breakout:** If the price breaks below the low of the 60-minute candle, consider selling a call credit spread.
+
+
+**3. Exit Conditions:**
+
+* **Profit Target:**
+    * 15-Minute ORB:  35-40 cents profit per 5-wide contract (requires ~10 points of follow-through).
+    * 60-Minute ORB: 55 cents profit per 10-wide contract (profit target may need adjustment based on testing).
+* **Stop Loss:** Not explicitly defined in the video;  a stop loss is crucial and should be implemented. A reasonable stop-loss could be set at the breakeven point of the credit spread.  Alternatively, a trailing stop loss could be used to lock in profits as the trade moves in your favor.
+
+**4. Position Sizing:**
+
+* Arianne uses a small, fixed number of contracts per trade, adjusting based on market volatility.  She reduces position size during periods of high uncertainty or extreme market movements (e.g., geopolitical events).  A systematic position sizing method based on account equity and maximum risk tolerance is highly recommended (e.g., risk 1-2% of your account per trade).
+
+**5. Market Conditions:**
+
+* The strategy appears to work across various market conditions, but volatility is a key factor. High volatility may lead to quicker profit targets or stop-loss triggers. During extremely volatile days (e.g., major geopolitical events), Arianne reduces her position size.  Backtesting across various market regimes (bull, bear, sideways) is highly recommended.
+
+**6. Key Parameters:**
+
+* **Strike Selection:**  Arianne uses 5-wide and 10-wide credit spreads, implying a selection of strikes reasonably close to the current market price. Specific strike selection needs further testing and optimization.
+* **Time of Day:**  The strategy operates exclusively during the first hour of trading, focusing on the opening range.
+
+**7. Expected Performance:**
+
+* Arianne reports win rates exceeding 90% based on her trading log, but this should be treated with caution until independently verified.  The average time in trade is not specified but is likely short due to the nature of zero DTE options and the profit targets.  Drawdowns are expected to be minimal due to the nature of credit spreads and short holding periods.
+
+**8. Implementation Considerations:**
+
+* **Brokerage Platform:** A platform supporting options trading and charting on the 15-minute and 60-minute timeframe is necessary (Thinkorswim is mentioned).
+* **Backtesting:** Thorough backtesting is essential to validate the strategy's performance and optimize parameters like strike selection and stop loss levels.
+* **Risk Management:**  This is crucial, especially with zero DTE options.  Always define your maximum risk per trade and stick to it. The use of a stop-loss is absolutely mandatory.
+* **Doji Candle Rule:**  Rigorous adherence to the doji candle exception is important, as it's presented as a crucial element.
+* **Emotional Discipline:** Arianne highlights emotional control as a critical success factor. Maintaining discipline during periods of market volatility is paramount.
+
+
+This detailed strategy description allows for practical implementation but requires further backtesting and optimization based on your risk tolerance and trading experience. Remember that past performance is not indicative of future results, and trading options involves substantial risk of loss.

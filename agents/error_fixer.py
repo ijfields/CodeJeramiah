@@ -49,7 +49,7 @@ class ErrorFixer:
             try:
                 import google.generativeai as genai
                 genai.configure(api_key=self.google_key)
-                self.google_client = genai.GenerativeModel('gemini-1.5-pro')
+                self.google_client = genai.GenerativeModel('gemini-1.5-flash')
             except ImportError:
                 print("Warning: google-generativeai not installed. Install with: pip install google-generativeai")
         

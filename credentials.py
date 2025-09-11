@@ -4,9 +4,13 @@ import os
 from typing import Dict, Any
 
 from dotenv import load_dotenv
+import pathlib
 
+# Get the project root directory (where this file is located)
+project_root = pathlib.Path(__file__).parent.absolute()
+env_path = project_root / ".env"
 
-load_dotenv()
+load_dotenv(env_path)
 
 IS_BACKTESTING: bool = os.getenv("IS_BACKTESTING", "true").lower() == "true"
 
@@ -28,6 +32,7 @@ POLYGON_CONFIG: Dict[str, Any] = {
     "USE_MCP_SERVER": os.getenv("POLYGON_USE_MCP_SERVER", "false").lower() == "true",
     "MCP_SERVER_NAME": "polygon-io",
 }
+
 
 DATA_ROOT: str | None = os.getenv("DATA_ROOT")
 

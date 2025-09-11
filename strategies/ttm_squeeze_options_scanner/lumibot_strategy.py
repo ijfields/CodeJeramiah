@@ -21,10 +21,13 @@ class TtmSqueezeOptionsScannerStrategy(Strategy):
         "keltner_multiplier": 1.5,
         "rsi_period": 14,
         "rsi_threshold": 50,
+        "atr_period": 14,
+        "min_atr": 2.0,  # Dr. B's ATR filter
+        "squeeze_dots_required": 5,  # Dr. B's 5-dot pattern
         "timeframe": "1h",
         "option_dte": 30,  # Days to expiration for options
         "option_delta_target": 0.30,  # Target delta for options
-        "min_volume": 1000000,  # Minimum daily volume for underlying
+        "min_volume": 500000,  # Minimum daily volume for underlying (Dr. B's spec)
         "min_price": 10.0,  # Minimum underlying price
         "max_price": 500.0,  # Maximum underlying price
     }
@@ -59,7 +62,26 @@ class TtmSqueezeOptionsScannerStrategy(Strategy):
         
         upper_kc = ema + (atr * multiplier)
         lower_kc = ema - (atr * multiplier)
-        return upper_kc, lower_kc, ema
+        return upper_kc, lower_kc, ema, atr
+    
+    def calculate_atr(self, high, low, close, period=14):
+        """Calculate Average True Range (ATR) - Dr. B's filter"""
+        tr1 = high - low
+        tr2 = abs(high - close.shift(1))
+        tr3 = abs(low - close.shift(1))
+        true_range = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
+        atr = true_range.ewm(span=period).mean()
+        return atr
+    
+    def count_consecutive_squeeze_days(self, squeeze_signals, required_dots=5):
+        """Count consecutive squeeze days - Dr. B's 5-dot pattern"""
+        consecutive_count = 0
+        for i in range(len(squeeze_signals) - 1, -1, -1):
+            if squeeze_signals.iloc[i]:
+                consecutive_count += 1
+            else:
+                break
+        return consecutive_count >= required_dots
     
     def calculate_rsi(self, prices, period=14):
         """Calculate RSI manually"""

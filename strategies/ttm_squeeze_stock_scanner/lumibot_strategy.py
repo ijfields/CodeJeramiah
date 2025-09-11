@@ -21,8 +21,11 @@ class TtmSqueezeStockScannerStrategy(Strategy):
         "keltner_multiplier": 1.5,
         "rsi_period": 14,
         "rsi_threshold": 50,
+        "atr_period": 14,
+        "min_atr": 2.0,  # Dr. B's ATR filter
+        "squeeze_dots_required": 5,  # Dr. B's 5-dot pattern
         "timeframe": "1h",
-        "min_volume": 1000000,  # Minimum daily volume for liquidity
+        "min_volume": 500000,  # Minimum daily volume for liquidity (Dr. B's spec)
         "min_price": 10.0,  # Minimum price to avoid penny stocks
         "max_price": 500.0,  # Maximum price for reasonable position sizing
     }
@@ -66,7 +69,26 @@ class TtmSqueezeStockScannerStrategy(Strategy):
         
         upper_kc = ema + (atr * multiplier)
         lower_kc = ema - (atr * multiplier)
-        return upper_kc, lower_kc, ema
+        return upper_kc, lower_kc, ema, atr
+    
+    def calculate_atr(self, high, low, close, period=14):
+        """Calculate Average True Range (ATR) - Dr. B's filter"""
+        tr1 = high - low
+        tr2 = abs(high - close.shift(1))
+        tr3 = abs(low - close.shift(1))
+        true_range = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
+        atr = true_range.ewm(span=period).mean()
+        return atr
+    
+    def count_consecutive_squeeze_days(self, squeeze_signals, required_dots=5):
+        """Count consecutive squeeze days - Dr. B's 5-dot pattern"""
+        consecutive_count = 0
+        for i in range(len(squeeze_signals) - 1, -1, -1):
+            if squeeze_signals.iloc[i]:
+                consecutive_count += 1
+            else:
+                break
+        return consecutive_count >= required_dots
     
     def calculate_rsi(self, prices, period=14):
         """Calculate RSI manually"""
@@ -109,7 +131,7 @@ class TtmSqueezeStockScannerStrategy(Strategy):
                     self.parameters["bollinger_stddev"]
                 )
                 
-                kc_upper, kc_lower, kc_middle = self.calculate_keltner_channels(
+                kc_upper, kc_lower, kc_middle, atr = self.calculate_keltner_channels(
                     df['high'], df['low'], df['close'],
                     self.parameters["keltner_period"],
                     self.parameters["keltner_multiplier"]
@@ -120,7 +142,13 @@ class TtmSqueezeStockScannerStrategy(Strategy):
                 # Check for sufficient data
                 if len(df) < max(self.parameters["bollinger_period"], 
                                self.parameters["keltner_period"], 
-                               self.parameters["rsi_period"]) + 1:
+                               self.parameters["rsi_period"],
+                               self.parameters["squeeze_dots_required"]) + 1:
+                    continue
+                
+                # Dr. B's ATR filter
+                current_atr = atr.iloc[-1]
+                if current_atr < self.parameters["min_atr"]:
                     continue
                 
                 # Get current and previous values
@@ -135,16 +163,15 @@ class TtmSqueezeStockScannerStrategy(Strategy):
                 prev_kc_upper = kc_upper.iloc[-2]
                 prev_kc_lower = kc_lower.iloc[-2]
                 
-                # Check for squeeze conditions
-                current_squeeze = (current_bb_lower > current_kc_lower and 
-                                 current_bb_upper < current_kc_upper)
-                prev_squeeze = (prev_bb_lower > prev_kc_lower and 
-                              prev_bb_upper < prev_kc_upper)
+                # Dr. B's Squeeze Detection: Bollinger Bands INSIDE Keltner Channels
+                squeeze_signals = (bb_upper <= kc_upper) & (bb_lower >= kc_lower)
                 
-                # Squeeze release signal
-                squeeze_release = prev_squeeze and not current_squeeze
+                # Check for Dr. B's 5-dot consecutive squeeze pattern
+                has_consecutive_squeeze = self.count_consecutive_squeeze_days(
+                    squeeze_signals, self.parameters["squeeze_dots_required"]
+                )
                 
-                if squeeze_release and not pd.isna(current_rsi):
+                if has_consecutive_squeeze and not pd.isna(current_rsi):
                     # Calculate signal strength
                     bb_width = current_bb_upper - current_bb_lower
                     kc_width = current_kc_upper - current_kc_lower

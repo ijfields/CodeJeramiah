@@ -1,0 +1,49 @@
+YouTube Trading Strategy - TTM Squeeze Setup
+
+Based on the YouTube video: https://www.youtube.com/watch?v=Wyi8CTzgiS8
+
+Strategy Overview:
+This is a TTM Squeeze trading strategy that identifies periods of low volatility followed by potential breakouts. The strategy uses multiple technical indicators to confirm entry and exit signals.
+
+Key Components:
+
+1. TTM Squeeze Indicator:
+   - Looks for 5-dot squeeze pattern (at least 5 consecutive dots)
+   - Indicates periods of low volatility before potential breakouts
+
+2. Bollinger Bands and Keltner Channels:
+   - Bollinger Bands inside Keltner Channels = squeeze condition
+   - Breakout occurs when Bollinger Bands break outside Keltner Channels
+
+3. Volume Confirmation:
+   - Minimum 500k volume for liquidity
+   - Ensures sufficient market participation
+
+4. ATR Filter:
+   - 14-period ATR for volatility filtering
+   - Helps identify low volatility setups
+
+5. RSI Momentum:
+   - RSI above 50 for bullish setups
+   - Confirms momentum direction
+
+Entry Conditions:
+- TTM Squeeze shows 5+ consecutive dots
+- Bollinger Bands are inside Keltner Channels (squeeze)
+- Volume is at least 500k
+- RSI is above 50 (for bullish setups)
+- Bollinger Bands break outside Keltner Channels (squeeze release)
+
+Exit Conditions:
+- 2% stop loss for risk management
+- 4% profit target
+- Time-based exit if no movement after squeeze release
+
+Risk Management:
+- Maximum 2% risk per trade
+- Proper position sizing
+- Never risk more than 2% of account on single trade
+
+Timeframe: 1-minute charts for precise entries
+Symbols: Focus on liquid stocks with high volume
+Market Conditions: Works best in trending markets with clear volatility patterns

@@ -1,0 +1,126 @@
+---
+description: Lumibot API usage rules and common mistakes to avoid
+globs: **/*lumibot*.py, **/strategies/**/*.py
+alwaysApply: true
+---
+
+# Lumibot API Rules and Common Mistakes
+
+## **Data Access Methods**
+
+### ❌ DON'T: Use non-existent methods
+```python
+# WRONG - These methods don't exist in Lumibot
+self.get_data(asset, timeframe="15m")
+self.register_data(asset, timeframe="15m")
+```
+
+### ✅ DO: Use correct Lumibot data methods
+```python
+# CORRECT - Use get_historical_prices for historical data
+data_15m = self.get_historical_prices(self.sp500, 1, "15m")
+if data_1m and len(data_1m.df) > 0:
+    last_candle = data_1m.df.iloc[-1]
+    high = last_candle["high"]
+    low = last_candle["low"]
+```
+
+### **Available Lumibot Data Methods:**
+- `self.get_historical_prices(asset, length, timestep)` - Get historical price data
+- `self.get_last_price(asset)` - Get current price
+- `self.get_last_prices(assets)` - Get current prices for multiple assets
+- `self.get_historical_prices_for_assets(assets, length, timestep)` - Batch historical data
+
+## **Asset Creation**
+
+### ❌ DON'T: Use broker methods for asset creation
+```python
+# WRONG - get_asset doesn't exist on broker
+self.sp500 = self.broker.get_asset("SPY")
+```
+
+### ✅ DO: Use Asset class directly
+```python
+# CORRECT - Create Asset objects directly
+from lumibot.entities import Asset
+self.sp500 = Asset("SPY", asset_type="stock")
+```
+
+### **Asset Types:**
+```python
+# Stock
+asset = Asset("SPY", asset_type="stock")
+
+# Options
+asset = Asset("SPY", asset_type="option", expiration="2024-01-19", strike=450, right="call")
+
+# Futures
+asset = Asset("MES", asset_type="future")
+
+# Crypto
+asset = Asset("BTC", asset_type="crypto")
+```
+
+## **Strategy Initialization**
+
+### ❌ DON'T: Try to register data in initialize
+```python
+# WRONG - register_data doesn't exist
+def initialize(self):
+    self.register_data(self.sp500, timeframe="15m")
+```
+
+### ✅ DO: Set strategy parameters in initialize
+```python
+# CORRECT - Set strategy parameters
+def initialize(self):
+    super().initialize()
+    self.sleeptime = "1M"  # Run every minute
+    self.minutes_before_closing = 15
+    self.sp500 = Asset("SPY", asset_type="stock")
+```
+
+## **Data Access Patterns**
+
+### **Getting Historical Data:**
+```python
+# Get 1 bar of minute data
+data_1m = self.get_historical_prices(self.sp500, 1, "minute")
+if data_1m and len(data_1m.df) > 0:
+    last_candle = data_1m.df.iloc[-1]
+    open_price = last_candle["open"]
+    high_price = last_candle["high"]
+    low_price = last_candle["low"]
+    close_price = last_candle["close"]
+```
+
+### **Getting Current Price:**
+```python
+# Get current price
+current_price = self.get_last_price(self.sp500)
+```
+
+## **Common Timestep Values**
+- `"minute"` - 1-minute bars (use this for all intraday data)
+- `"day"` - Daily bars
+- **Note**: Lumibot currently only supports `"minute"` and `"day"` timesteps
+
+## **Sleeptime Parameter**
+- **Correct Usage**: Use `self.sleeptime = "1M"` for 1 minute, `"10S"` for 10 seconds, `"2H"` for 2 hours, `"2D"` for 2 days.
+- **Example**: `self.sleeptime = "1M"` for minute-by-minute execution.
+- **Note**: Can also use integers (e.g., `self.sleeptime = 5` for 5 minutes).
+
+## **Error Prevention Checklist**
+- [ ] Use `self.get_historical_prices()` instead of `self.get_data()`
+- [ ] Use `Asset()` constructor instead of `self.broker.get_asset()`
+- [ ] Don't call `self.register_data()` - it doesn't exist
+- [ ] Access data via `.df` property: `data.df.iloc[-1]`
+- [ ] Check if data exists before accessing: `if data and len(data.df) > 0`
+- [ ] Set `self.sleeptime` and other parameters in `initialize()`
+- [ ] Use correct sleeptime format: `"1M"` for 1 minute, `"10S"` for 10 seconds
+
+## **Performance Considerations**
+- Avoid calling `get_historical_prices()` too frequently
+- Cache data when possible to avoid repeated API calls
+- Use appropriate `sleeptime` values to control iteration frequency
+- Consider using `get_historical_prices_for_assets()` for multiple assets

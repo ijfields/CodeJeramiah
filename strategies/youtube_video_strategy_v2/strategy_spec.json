@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "name": "YouTube Video Strategy V2 - Tradier Credit Spreads",
+  "slug": "youtube_video_strategy_v2_tradier",
+  "universe": ["SPY"],
+  "timeframe": "1min",
+  "entry": {
+    "signal_logic": [
+      "15-minute Opening Range Breakout (9:30-9:45 AM)",
+      "60-minute Opening Range Breakout (9:30-10:30 AM)",
+      "Upside breakout triggers PUT credit spread",
+      "Downside breakout triggers CALL credit spread",
+      "Doji filter applied to first candle (min 0.02 size)",
+      "Breakout buffer of 0.02 points required"
+    ],
+    "enter_time": "09:45:00",
+    "market_hours": {
+      "start": "09:30:00",
+      "end": "16:00:00",
+      "timezone": "America/New_York"
+    },
+    "breakout_conditions": {
+      "buffer": 0.02,
+      "doji_threshold": 0.02
+    }
+  },
+  "legs": [
+    {
+      "name": "call_credit_spread",
+      "description": "Sell call credit spread on downside ORB breakout",
+      "trigger_condition": "downside_orb_breakout",
+      "asset_class": "option",
+      "underlying": "SPY",
+      "option_type": "call",
+      "expiry_selection": "0dte",
+      "strike_selection": {
+        "short_strike": "current_price - spread_width",
+        "long_strike": "current_price",
+        "spread_width_15min": 5,
+        "spread_width_60min": 10
+      },
+      "quantity": 1,
+      "side": "credit"
+    },
+    {
+      "name": "put_credit_spread", 
+      "description": "Sell put credit spread on upside ORB breakout",
+      "trigger_condition": "upside_orb_breakout",
+      "asset_class": "option",
+      "underlying": "SPY",
+      "option_type": "put",
+      "expiry_selection": "0dte",
+      "strike_selection": {
+        "short_strike": "current_price + spread_width",
+        "long_strike": "current_price",
+        "spread_width_15min": 5,
+        "spread_width_60min": 10
+      },
+      "quantity": 1,
+      "side": "credit"
+    }
+  ],
+  "risk_exits": {
+    "profit_targets": {
+      "15min_timeframe": 40.0,
+      "60min_timeframe": 55.0,
+      "description": "Target profit in dollars per spread (e.g., 85¢ entry → 50¢ exit = $35 profit)"
+    },
+    "time_exits": {
+      "daily_close": "15:45:00",
+      "description": "Close all positions 15 minutes before market close"
+    },
+    "stop_loss": {
+      "type": "premium_based",
+      "multiplier": 2.0,
+      "description": "Stop loss at 2x the credit received"
+    },
+    "max_loss_per_spread": 500.0
+  },
+  "sizing": {
+    "risk_per_trade": 0.02,
+    "max_positions": 3,
+    "contracts_per_trade": 1,
+    "max_trades_per_day": 3,
+    "position_limits": {
+      "total_delta": 100,
+      "total_vega": 50
+    }
+  },
+  "data": {
+    "source": "polygon_flat",
+    "paths": {
+      "equities_min": "data/processed/equities_min/{YYYY}/{MM}/{YYYY}-{MM}-{DD}.parquet",
+      "equities_5min": "data/processed/equities_5min/{YYYY}/{MM}/{YYYY}-{MM}-{DD}.parquet",
+      "options_min": "data/processed/options_min/{YYYY}/{MM}/{YYYY}-{MM}-{DD}.parquet"
+    },
+    "tz": "America/New_York",
+    "required_fields": [
+      "open", "high", "low", "close", "volume"
+    ]
+  },
+  "broker": {
+    "name": "tradier",
+    "account_type": "paper",
+    "order_types": ["market", "limit"],
+    "supported_assets": ["options", "stocks"],
+    "api_requirements": {
+      "real_time_quotes": true,
+      "options_chains": true,
+      "position_tracking": true
+    }
+  },
+  "backtest": {
+    "start": "2025-07-03",
+    "end": "2025-07-08",
+    "cash": 100000,
+    "fees": {
+      "options_per_contract": 0.65,
+      "stock_per_share": 0.005,
+      "percent_fee": 0.001
+    },
+    "benchmark": "SPY",
+    "slippage": {
+      "options": 0.02,
+      "stocks": 0.01
+    }
+  },
+  "outputs": [
+    "settings.json",
+    "tearsheet.csv", 
+    "tearsheet.html",
+    "trades.csv",
+    "trades.html",
+    "stats.csv"
+  ],
+  "source_tracking": {
+    "youtube_channel": "Dr. B Trading Strategies",
+    "youtube_video_title": "YouTube Video Strategy V2 - Opening Range Breakout with Credit Spreads",
+    "strategy_category": "Credit Spread",
+    "strategy_subcategory": "Opening Range Breakout",
+    "market_type": "Options",
+    "underlying_asset": "SPY",
+    "chart_timeframe": "1min",
+    "entry_conditions": [
+      "15-minute opening range breakout",
+      "60-minute opening range breakout", 
+      "Doji filter on first candle",
+      "Minimum breakout buffer of 0.02 points"
+    ],
+    "exit_conditions": [
+      "Profit target: $40 (15min), $55 (60min)",
+      "Time exit: 15:45 ET daily",
+      "Stop loss: 2x credit received",
+      "Maximum 3 trades per day"
+    ],
+    "confidence_score": 0.95,
+    "notes": "Conversion from stock simulation to real Tradier credit spread orders. Target performance: 85¢ entry → 50¢ exit = $35 profit per contract.",
+    "created_at": "2025-09-11T00:00:00Z",
+    "updated_at": "2025-09-11T00:00:00Z"
+  }
+}
