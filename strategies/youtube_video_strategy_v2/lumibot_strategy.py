@@ -15,8 +15,8 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
     parameters = {
         "risk_per_trade": 0.02,
         "max_positions": 3,
-        "profit_target_15min": 0.40,  # Credit received target for 15min trades
-        "profit_target_60min": 0.55,  # Credit received target for 60min trades
+        "profit_target_15min": 0.50,  # Target 50% of initial credit for 15min trades
+        "profit_target_60min": 0.60,  # Target 60% of initial credit for 60min trades
         "spread_width_15min": 5, # Strike width in points for 15min
         "spread_width_60min": 10, # Strike width in points for 60min
         "max_risk_per_spread": 500,  # Maximum risk per spread ($)
@@ -153,10 +153,10 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
         
         if timeframe == "15m":
             spread_width = self.parameters["spread_width_15min"]
-            profit_target = self.parameters["profit_target_15min"]
+            profit_target_pct = self.parameters["profit_target_15min"]
         else:
             spread_width = self.parameters["spread_width_60min"] 
-            profit_target = self.parameters["profit_target_60min"]
+            profit_target_pct = self.parameters["profit_target_60min"]
 
         # Get 0DTE expiration (same day expiration)
         expiration_date = self.get_zero_dte_expiration()
@@ -214,6 +214,18 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
                 self.submit_order(short_order)
                 self.submit_order(long_order)
                 
+                # Calculate initial credit received (estimate based on current option prices)
+                short_price = self.get_last_price(short_option)
+                long_price = self.get_last_price(long_option)
+                initial_credit = 0
+                
+                if short_price is not None and long_price is not None:
+                    # Credit received = (short_price - long_price) * 100 * quantity
+                    initial_credit = (short_price - long_price) * 100 * quantity
+                
+                # Calculate actual profit target based on initial credit and percentage
+                actual_profit_target = initial_credit * profit_target_pct
+                
                 # Track the spread
                 spread_id = f"{option_type}_{timeframe}_{len(self.active_spreads)}"
                 self.active_spreads[spread_id] = {
@@ -225,8 +237,9 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
                     "long_strike": long_strike,
                     "quantity": quantity,
                     "entry_time": self.get_datetime(),
-                    "profit_target": profit_target,
+                    "profit_target": actual_profit_target,  # Actual dollar profit target
                     "max_risk": spread_width * 100 * quantity,  # $100 per point per contract
+                    "initial_credit": initial_credit,  # Store initial credit received
                 }
                 
                 self.trades_today += 1
@@ -234,6 +247,7 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
                 self.logger.info(f"CREDIT SPREAD EXECUTED: {option_type.upper()} {timeframe}")
                 self.logger.info(f"Short Strike: {short_strike}, Long Strike: {long_strike}")
                 self.logger.info(f"Contracts: {quantity}, Max Risk: ${spread_width * 100 * quantity}")
+                self.logger.info(f"Initial Credit: ${initial_credit:.2f}, Profit Target: ${actual_profit_target:.2f} ({profit_target_pct*100:.0f}%)")
                 self.logger.info(f"Trade #{self.trades_today} of max {self.max_trades_per_day}")
             else:
                 self.logger.error("Failed to create credit spread orders")
@@ -344,9 +358,14 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
             # To close: we pay to buy back short, receive from selling long
             current_spread_cost = (short_price - long_price) * 100 * spread["quantity"]
             
-            # Initial credit would be positive, current cost to close should be subtracted
-            # Simplified: if spread has moved against us, cost increases
-            return -current_spread_cost  # Negative cost = positive P&L
+            # Get the initial credit received (stored when position was opened)
+            initial_credit = spread.get("initial_credit", 0)
+            
+            # P&L = Initial credit - Current cost to close
+            # If current cost is less than initial credit, we have profit
+            pnl = initial_credit - current_spread_cost
+            
+            return pnl
             
         except Exception as e:
             self.logger.error(f"Error calculating spread P&L: {e}")
