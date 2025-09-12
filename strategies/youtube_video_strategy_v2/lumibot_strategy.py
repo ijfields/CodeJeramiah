@@ -365,6 +365,13 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
             # If current cost is less than initial credit, we have profit
             pnl = initial_credit - current_spread_cost
             
+            # Debug logging
+            self.logger.info(f"P&L Calculation for {spread['option_type']} spread:")
+            self.logger.info(f"  Initial Credit: ${initial_credit:.2f}")
+            self.logger.info(f"  Current Cost to Close: ${current_spread_cost:.2f}")
+            self.logger.info(f"  Current P&L: ${pnl:.2f}")
+            self.logger.info(f"  Profit Target: ${spread['profit_target']:.2f}")
+            
             return pnl
             
         except Exception as e:
@@ -376,26 +383,33 @@ class YoutubeVideoStrategyV2Strategy(Strategy):
         option_type = spread["option_type"]
         short_strike = spread["short_strike"]
         long_strike = spread["long_strike"]
+        initial_credit = spread.get("initial_credit", 0)
         
         if option_type == "put":
             # Put spread: profitable when price stays above short strike
             if current_price > short_strike:
-                return 50  # Estimate profit when both options expire worthless
+                # Both options expire worthless - we keep the full credit
+                return initial_credit
             elif current_price < long_strike:
-                return -spread["max_risk"]  # Max loss when fully in-the-money
+                # Max loss when fully in-the-money
+                return -spread["max_risk"]
             else:
                 # Partial loss between strikes
-                return -(short_strike - current_price) * 100 * spread["quantity"]
+                loss = (short_strike - current_price) * 100 * spread["quantity"]
+                return initial_credit - loss
         
         else:  # call spread
             # Call spread: profitable when price stays below short strike
             if current_price < short_strike:
-                return 50  # Estimate profit when both options expire worthless
+                # Both options expire worthless - we keep the full credit
+                return initial_credit
             elif current_price > long_strike:
-                return -spread["max_risk"]  # Max loss when fully in-the-money
+                # Max loss when fully in-the-money
+                return -spread["max_risk"]
             else:
                 # Partial loss between strikes
-                return -(current_price - short_strike) * 100 * spread["quantity"]
+                loss = (current_price - short_strike) * 100 * spread["quantity"]
+                return initial_credit - loss
 
     def before_market_opens(self):
         """Reset daily variables before market opens"""
